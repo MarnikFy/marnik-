@@ -26,7 +26,7 @@
         "publisher": { "@type": "Organization", "name": "Boekengilde" },
         "datePublished": "2024",
         "typicalAgeRange": "6-9",
-        "offers": { "@type": "Offer", "price": "14.95", "priceCurrency": "EUR" }
+        "offers": { "@type": "Offer", "price": "14.95", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition" }
       }
     </script>
     <link rel="stylesheet" href="./src/style.css" />
@@ -39,7 +39,7 @@
 
     <main class="pp">
       <div class="wrap">
-        <a class="back" href="./index.html">Terug naar Briesie</a>
+        <a class="back" href="./index.html#winkel">Terug naar de winkel</a>
 
         <div class="pp-grid">
           <div class="pp-media">
@@ -54,10 +54,10 @@
             <p class="hand">Zo klein, maar toch zo groot.</p>
 
             <p class="price">€ 14,95</p>
-            <p class="ship">Verzending binnen Nederland € 2,95, gratis vanaf € 25.</p>
+            <p class="ship" data-shipping>Verzending binnen Nederland € 2,95, gratis vanaf € 25.</p>
 
-            <button class="btn btn-solid btn-big" type="button" disabled>Bestellen kan binnenkort</button>
-            <p class="soon">Nu al bestellen? Mail naar <span class="mail">nico@masero.nl</span>.</p>
+            <button class="btn btn-solid btn-big" type="button" data-add="boek">In winkelwagen</button>
+            <p class="when">We versturen je bestelling zo snel mogelijk.</p>
             <a class="btn" href="./index.html#inhoud">Blader erin</a>
 
             <ul class="facts">
@@ -100,22 +100,12 @@
       <section class="sec shop" aria-labelledby="bij-kop">
         <div class="wrap">
           <h2 id="bij-kop">Past er goed bij</h2>
-          <ul class="products">
-            <li class="card">
-              <div class="duo"><img src="/echt/kaft.webp" alt="" loading="lazy" /><img src="/echt/siem.webp" alt="" loading="lazy" /></div>
-              <small class="kind">Samen</small><strong>Cadeaupakket: boek en gevilt eikeltje</strong>
-              <small>Het boek samen met een handgemaakt gevilt eikeltje.</small><span class="price">€ 17,95</span>
-            </li>
-            <li class="card">
-              <img src="/echt/wensbuisje-1.webp" alt="Drie wensbuisjes met gevilte figuurtjes" loading="lazy" />
-              <small class="kind">Handgemaakt</small><strong>Wensbuisje met gevilt figuurtje</strong>
-              <small>Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje.</small><span class="price">€ 6,95</span>
-            </li>
-          </ul>
+          <ul class="products" data-products="cadeaupakket,wensbuisje,eikeltje"></ul>
         </div>
       </section>
     </main>
 
     <!--@footer-->
+    <script type="module" src="./src/site.js"></script>
   </body>
 </html>

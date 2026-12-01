@@ -15,7 +15,7 @@ fs.writeFileSync('dist/artifact.html', keep.join('\n') + '\n' + body.trim() + '\
 const files = {};
 for (const f of fs.readdirSync('dist/assets')) files[`assets/${f}`] = `dist/assets/${f}`;
 for (const f of ['poster-wide.webp', 'poster-tall.webp']) if (fs.existsSync(`dist/${f}`)) files[f] = `dist/${f}`;
-// De andere pagina's gaan mee als losse bestanden.
+// De andere pagina's gaan mee als losse bestanden. index.html is de testpagina zelf.
 for (const f of fs.readdirSync('dist').filter((f) => f.endsWith('.html') && !['index.html', 'artifact.html'].includes(f))) {
   fs.writeFileSync(`dist/${f}`, fs.readFileSync(`dist/${f}`, 'utf8').replace(/ crossorigin/g, ''));
   files[f] = `dist/${f}`;

@@ -17,6 +17,6 @@ export default defineConfig({
   build: {
     target: 'es2020',
     assetsInlineLimit: process.env.ARTIFACT ? 120000 : 0,
-    rollupOptions: { input: { index: 'index.html', boek: 'boek.html' } },
+    rollupOptions: { input: Object.fromEntries(fs.readdirSync('.').filter((f) => f.endsWith('.html')).map((f) => [f.replace('.html', ''), f])) },
   },
 });

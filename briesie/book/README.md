@@ -23,11 +23,15 @@ npm run verify     # loopt de hele route en toetst het budget (preview moet draa
 | `src/pages.js` | Zet de kaftfoto op de kaft en tekent de placeholder-bladzijden. Vervalt grotendeels zodra de bladzijden uit het drukbestand komen. |
 | `scripts/assets.mjs` | Maakt lichte webversies van de echte beelden |
 | `src/book3d.js` | Het boek: kaft met twee scharnieren, buigende bladzijden, camera en bewegingen |
-| `index.html` en `boek.html` | De homepage en de productpagina van het boek |
+| `*.html` | De homepage, vier productpagina's, vijf vaste pagina's en een 404 |
+| `src/site.js` | Productkaartjes en de winkelwagen, op elke pagina |
+| `src/shop.js` | Het enige bestand voor de kassa: Shopify-adres en variantnummers |
 | `src/partials/` | De kop en de voet, die in elke pagina terugkomen |
 | `src/site.css` | De vormgeving van alles onder het boek, de productpagina en de voet |
 | `src/main.js` | Besturing: tikken, slepen, toetsenbord, adresbalk, leesmodus |
-| `scripts/verify.mjs` | De automatische controle |
+| `scripts/verify.mjs` | De automatische controle: boek, koop-route, kassa-link, dode links, prijzen |
+| `scripts/teksten.mjs` | Vergelijkt de teksten op de site met de bron (`npm run teksten`) |
+| `scripts/pages-shots.mjs` | Schermafbeeldingen van alle pagina's (`npm run shots`) |
 
 ## Besturing
 

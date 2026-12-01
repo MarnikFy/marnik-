@@ -18,11 +18,11 @@ De stappen komen uit `PROMPT-AFMAKEN.md`.
 
 | Stap | Wat | Stand |
 |---|---|---|
-| 1 | Homepage onder het boek en de productpagina van het boek | Klaar, wacht op akkoord |
-| 2 | De andere productpagina's, de winkelwagen en het doorsturen naar de kassa | Nog te doen |
-| 3 | Vaste pagina's en de footer afmaken | Nog te doen, bedrijfsgegevens nodig |
-| 4 | Vindbaarheid: titels, productgegevens, sitemap | Deels gedaan |
-| 5 | Afwerking en controles | Nog te doen |
+| 1 | Homepage onder het boek en de productpagina van het boek | Klaar |
+| 2 | De andere productpagina's, de winkelwagen en het doorsturen naar de kassa | Klaar; de kassa wacht op de gegevens uit Shopify, tot dan bestellen per mail |
+| 3 | Vaste pagina's en de footer afmaken | Klaar; bedrijfsgegevens staan gemarkeerd als ontbrekend |
+| 4 | Vindbaarheid: titels, productgegevens, sitemap | Klaar; sitemap gaat uit van briesie.nl |
+| 5 | Afwerking en controles | Klaar, behalve Lighthouse en de test met vijf moeders |
 
 Keuze die afwijkt van het oude plan: geen volledig Shopify-thema. De site blijft zoals hij is en Shopify doet alleen de kassa. Dit wacht nog op akkoord.
 

@@ -116,6 +116,12 @@ Dit is nog placeholder op de site, of nog onbekend.
 7. **Echte reacties van lezers**, met naam en toestemming.
 8. **Bedrijfsgegevens** voor de verplichte pagina's: naam, KvK, btw-nummer, retouradres.
 9. **Toestemming van Helma** voor het gebruik van tekst en tekeningen op de site en op producten.
+10. **Voor de kassa**: het adres van de Shopify-winkel en per product het variantnummer. Die komen in `book/src/shop.js`.
+11. **Verzending**: de vervoerder, de gebruikelijke levertijd in dagen, en of bestellen vanuit België kan.
+12. **Wensbuisje**: kun je kiezen welk figuurtje erin zit, en hoe gaan de lampjes aan (batterij)?
+13. **Betaalmanieren**, voor in de voet zodra Shopify werkt.
+
+Op de site staat bij elk ontbrekend punt een roze gestippeld vak "Nog aan te vullen". `npm run verify` telt ze.
 
 ## Gezocht en niet gevonden
 

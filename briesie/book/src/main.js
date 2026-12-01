@@ -1,6 +1,7 @@
 // Besturing van de pagina. Het 3D boek wordt pas geladen nadat het
 // stilstaande beeld er staat, zodat het eerste beeld er meteen is.
-import { book as meta, images, alts, stories, products, shipping, SHEETS, storyStartSpread, storyOfSpread } from './content.js';
+import './site.js';
+import { book as meta, images, alts, stories, SHEETS, storyStartSpread, storyOfSpread } from './content.js';
 import { tocItems } from './pages.js';
 
 const $ = (id) => document.getElementById(id);
@@ -21,23 +22,6 @@ $('lezen').innerHTML =
   stories.map((s) => `<article id="tekst-${s.slug}"><h2>${s.title}</h2>${s.pages.flat().map(blockHtml).join('')}</article>`).join('') +
   `<p class="more">Het hele verhaal staat in het boek ${meta.fullTitle} van ${meta.author}. <a href="${meta.buyUrl}">Bestel het boek</a></p>`;
 $('lezen').querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.remove()));
-
-// ---- De winkel ----------------------------------------------------------
-const euro = (n) => new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' }).format(n);
-$('producten').innerHTML = products
-  .map((p) => {
-    const pic = p.duo
-      ? `<div class="duo"><img src="${p.duo[0]}" alt="" loading="lazy" /><img src="${p.duo[1]}" alt="" loading="lazy" /></div>`
-      : p.img
-        ? `<img src="${p.img}" alt="${p.alt || p.name}" loading="lazy" />`
-        : '<div class="ph"><span>foto volgt</span></div>';
-    const body = `${pic}<div class="txt"><small class="kind">${p.tag}</small><strong>${p.name}</strong><small>${p.text}</small><span class="price">${euro(p.price)}</span>${p.url ? '<span class="more">Bekijk</span>' : ''}</div>`;
-    const cls = `card${p.big ? ' big' : ''}`;
-    return `<li>${p.url ? `<a class="${cls}" href="${p.url}">${body}</a>` : `<div class="${cls}">${body}</div>`}</li>`;
-  })
-  .join('');
-$('producten').querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.replaceWith(Object.assign(document.createElement('div'), { className: 'ph' }))));
-$('verzending').textContent = `Verzending binnen Nederland ${euro(shipping.cost)}, gratis vanaf ${euro(shipping.freeFrom).replace(',00', '')}.`;
 
 // Ontbreekt een beeld, dan verdwijnt het zonder kapot icoontje.
 for (const id of ['poster']) {

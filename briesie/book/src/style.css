@@ -105,7 +105,8 @@ body.textmode .title { position: static; max-width: 34rem; margin: 0 auto 8px; }
   .title p { font-size: 13.5px; margin-top: 5px; max-width: 13.5rem; }
   .title em { display: none; }
   .btn { padding: 0 13px; }
-  .bar nav a:not(.btn) { display: none; }
+  .bar nav a:not(.btn):not(.cartbtn) { display: none; }
+  .bar nav { gap: 10px; }
   .mark span { display: none; }
   .hint strong { font-size: 23px; }
   .long { display: none; }

@@ -1,4 +1,5 @@
-// Alle tekst hier is ECHT, tenzij er "placeholder" bij staat. De gegevens van
+// Alle tekst hier is ECHT, tenzij er "placeholder" bij staat. Korte zinnen
+// die wij zelf schreven op basis van de feiten hebben eigen: true. De gegevens van
 // het boek komen uit de bibliotheekcatalogus en van de kaft. De teksten van
 // Helma komen letterlijk uit haar aantekeningen. Zie ../../INHOUD.md.
 
@@ -17,7 +18,7 @@ export const book = {
   year: 2024,
   // Verhouding van één bladzijde (breedte : hoogte), afgeleid van de kaft.
   pageRatio: 1.42,
-  buyUrl: '#winkel',
+  buyUrl: './boek.html',
   email: 'nico@masero.nl',
 };
 
@@ -62,7 +63,7 @@ export const stories = [
       [
         { t: 'p', text: 'Wat begon met liefde voor verhalen en illustraties, groeide uit tot iets tastbaars.' },
         { t: 'p', text: 'Ik ontdekte naaldvilten, zachte wol die langzaam verandert in kleine figuurtjes.' },
-        { t: 'tag', text: 'Van naaldfiguurtjes tot mijn eigen kinderboek.' },
+        { t: 'tag', text: 'Van naaldfiguurtjes tot mijn eigen kinderboek' },
       ],
       [
         { t: 'img', img: 'green', h: 380 },
@@ -100,7 +101,7 @@ export const stories = [
       [
         { t: 'img', img: 'cover', h: 640 },
         { t: 'big', text: 'Laat je meenemen...' },
-        { t: 'p', text: 'Het hele verhaal staat in het boek.', center: true },
+        { t: 'p', text: 'Het hele verhaal staat in het boek.', center: true, eigen: true },
       ],
     ],
   },
@@ -113,11 +114,13 @@ export const storyStartSpread = (i) => i + 1;
 export const storyOfSpread = (s) => (s >= 1 && s <= stories.length ? s - 1 : -1);
 
 // De producten en prijzen van de oude site. Het cadeaupakket en het losse
-// eikeltje hebben nog geen eigen foto.
+// eikeltje hebben nog geen eigen foto. De prijzen staan ook in de HTML van de
+// productpagina's; scripts/verify.mjs controleert dat ze gelijk zijn.
 export const products = [
-  { name: 'Cadeaupakket: boek en gevilt eikeltje', tag: 'Samen', price: 17.95, duo: ['./echt/kaft.webp', './echt/siem.webp'], big: true, text: 'Het boek samen met een handgemaakt gevilt eikeltje.' },
-  { name: 'Eikeltje Siem en het betoverende stofje', tag: 'Het boek', price: 14.95, img: './echt/kaft.webp', alt: 'De kaft van het boek', url: './boek.html', text: 'Het kinderboek van Helma Buijs. Gebonden, 91 bladzijden.' },
-  { name: 'Wensbuisje met gevilt figuurtje', tag: 'Handgemaakt', price: 6.95, img: './echt/wensbuisje-1.webp', alt: 'Drie wensbuisjes met gevilte figuurtjes', text: 'Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje.' },
-  { name: 'Gevilt eikeltje', tag: 'Handgemaakt', price: 3.95, img: '', text: 'Met de hand gevilt. Geen twee zijn precies hetzelfde.' },
+  { id: 'cadeaupakket', name: 'Cadeaupakket: boek en gevilt eikeltje', short: 'Cadeaupakket', tag: 'Samen', price: 17.95, duo: ['./echt/kaft.webp', './echt/siem.webp'], big: true, url: './cadeaupakket.html', text: 'Het boek samen met een handgemaakt gevilt eikeltje.' },
+  { id: 'boek', name: 'Eikeltje Siem en het betoverende stofje', short: 'Het boek', tag: 'Het boek', price: 14.95, img: './echt/kaft.webp', alt: 'De kaft van het boek', url: './boek.html', text: 'Het kinderboek van Helma Buijs. Gebonden, 91 bladzijden.', eigen: true },
+  { id: 'wensbuisje', name: 'Wensbuisje met gevilt figuurtje', short: 'Wensbuisje', tag: 'Handgemaakt', price: 6.95, img: './echt/wensbuisje-1.webp', alt: 'Drie wensbuisjes met gevilte figuurtjes', url: './wensbuisje.html', text: 'Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje.' },
+  { id: 'eikeltje', name: 'Gevilt eikeltje', short: 'Gevilt eikeltje', tag: 'Handgemaakt', price: 3.95, img: '', url: './eikeltje.html', text: 'Met de hand gevilt. Geen twee zijn precies hetzelfde.', eigen: true },
 ];
+export const productById = Object.fromEntries(products.map((p) => [p.id, p]));
 export const shipping = { cost: 2.95, freeFrom: 25 };
