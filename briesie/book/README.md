@@ -14,6 +14,7 @@ npm run build      # bouwt naar dist/
 npm run preview    # toont dist/ op http://localhost:4173
 npm run poster     # maakt het stilstaande beeld opnieuw (preview moet draaien)
 npm run verify     # loopt de hele route en toetst het budget (preview moet draaien)
+npm run bezoekers  # honderd nagespeelde bezoekers lopen door de site (preview moet draaien)
 npm run klaar      # noemt wat er nog ontbreekt voor publicatie
 npm run publiceren # controleert, bouwt en maakt briesie-website.zip
 ```
@@ -28,6 +29,7 @@ npm run publiceren # controleert, bouwt en maakt briesie-website.zip
 | `src/book3d.js` | Het boek: kaft met twee scharnieren, buigende bladzijden, camera en bewegingen |
 | `*.html` | De homepage, vier productpagina's, zes vaste pagina's en een 404 |
 | `src/site.js` | Productkaartjes en de winkelwagen, op elke pagina |
+| `src/bouwstenen.js` | Productkaartjes en verhalen als HTML; bij het bouwen al in de pagina gezet |
 | `src/bedrijf.js` | Handelsnaam, adres, KvK, btw en meer; komt op alle pagina's |
 | `src/herroepen.js` | Het formulier om een aankoop te herroepen |
 | `src/shop.js` | Het enige bestand voor de kassa: Shopify-adres en variantnummers |

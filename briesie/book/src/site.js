@@ -1,38 +1,13 @@
-// Wat op elke pagina hetzelfde werkt: de productkaartjes en de winkelwagen.
+// Wat op elke pagina hetzelfde werkt: de winkelwagen en de verzendregel.
 // De winkelwagen bewaart alleen wat erin zit, in de browser van de bezoeker.
-import { book, products, productById, shipping } from './content.js';
+import { book, productById, shipping } from './content.js';
+import { euro, esc } from './bouwstenen.js';
 import { canCheckout, checkoutUrl } from './shop.js';
 
-export const euro = (n) => new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' }).format(n);
 const euroKort = (n) => euro(n).replace(',00', '');
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const MAX = 10;
 const KEY = 'briesie-winkelwagen';
 
-// ---- Productkaartjes ------------------------------------------------------
-const noImg = (img) => img.replaceWith(Object.assign(document.createElement('div'), { className: 'ph', innerHTML: '<span>foto volgt</span>' }));
-
-function cardHtml(p, groot) {
-  const pic = p.duo
-    ? `<div class="duo"><img src="${p.duo[0]}" alt="" loading="lazy" /><img src="${p.duo[1]}" alt="" loading="lazy" /></div>`
-    : p.tekening
-      ? `<div class="draw"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy" width="553" height="560" /><span>tekening, foto volgt</span></div>`
-    : p.img
-      ? `<img src="${p.img}" alt="${esc(p.alt || p.name)}" loading="lazy" />`
-      : '<div class="ph"><span>foto volgt</span></div>';
-  return `<li><div class="card${groot && p.big ? ' big' : ''}">
-    <a class="card-link" href="${p.url}">${pic}<span class="txt"><small class="kind">${p.tag}</small><strong>${esc(p.name)}</strong><small>${esc(p.text)}</small><span class="price">${euro(p.price)}</span></span></a>
-    <button class="btn add" type="button" data-add="${p.id}" aria-label="${esc(p.short)} in winkelwagen">In winkelwagen</button>
-  </div></li>`;
-}
-
-export function renderCards(list, ids) {
-  const items = ids ? ids.map((id) => productById[id]).filter(Boolean) : products;
-  list.innerHTML = items.map((p) => cardHtml(p, !ids)).join('');
-  list.querySelectorAll('img').forEach((img) => (img.complete && !img.naturalWidth && img.src ? noImg(img) : img.addEventListener('error', () => noImg(img))));
-}
-
-document.querySelectorAll('[data-products]').forEach((ul) => renderCards(ul, ul.dataset.products ? ul.dataset.products.split(',') : null));
 document.querySelectorAll('[data-shipping]').forEach((el) => {
   el.textContent = `Verzending binnen Nederland ${euro(shipping.cost)}, gratis vanaf ${euroKort(shipping.freeFrom)}.`;
 });
@@ -93,7 +68,7 @@ dlg.innerHTML = `
     </div>
     <div class="cart-extra">
       <label class="check"><input type="checkbox" id="ww-wrap" /> <span>Inpakken als cadeau <small>(gratis)</small></span></label>
-      <label class="lbl" for="ww-card">Persoonlijk kaartje <small>(mag leeg blijven)</small></label>
+      <label class="lbl" for="ww-card">Persoonlijk kaartje <small>(mag leeg blijven, tot 200 tekens)</small></label>
       <textarea id="ww-card" rows="3" maxlength="200" placeholder="Bijvoorbeeld een naam of een felicitatie"></textarea>
     </div>
   </div>
@@ -124,7 +99,7 @@ function mailHref(sub, ship) {
     `Verzending: ${ship ? euro(ship) : 'gratis'}`, `Totaal: ${euro(sub + ship)}`,
     `Inpakken als cadeau: ${cart.wrap ? 'ja' : 'nee'}`,
     ...(cart.card ? [`Tekst op het kaartje: ${cart.card}`] : []),
-    '', 'Mijn naam:', 'Mijn adres:', '',
+    '', 'Mijn naam:', 'Mijn adres:', 'Bezorgadres, als dat anders is:', '',
   ].join('\n');
   return `mailto:${book.email}?subject=${encodeURIComponent('Bestelling via de website')}&body=${encodeURIComponent(body)}`;
 }
@@ -149,6 +124,7 @@ function update() {
           <output aria-live="polite">${k}</output>
           <button type="button" data-qty="${id}" data-d="1" aria-label="Eén meer"${k >= MAX ? ' disabled' : ''}>+</button>
         </div>
+        ${k >= MAX ? '<p class="cl-max">Heb je er meer nodig? Mail ons even.</p>' : ''}
         <strong class="cl-sum">${euro(p.price * k)}</strong>
       </li>`;
     })

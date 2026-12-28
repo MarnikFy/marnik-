@@ -80,13 +80,13 @@
       <div class="buybar">
         <a class="bb-link" href="./boek.html">
           <img src="/echt/kaft-klein.webp" alt="" width="44" height="63" />
-          <span class="bb-text"><strong>Het boek</strong><span>Gebonden, 91 bladzijden</span></span>
+          <span class="bb-text"><strong>Het boek</strong><b class="bb-klein">{{prijs_boek}}</b><span>Gebonden, 91 bladzijden</span></span>
         </a>
-        <span class="bb-price">€ 14,95</span>
+        <span class="bb-price">{{prijs_boek}}</span>
         <button class="btn btn-solid" type="button" data-add="boek">In winkelwagen</button>
       </div>
 
-      <section class="reader" id="lezen" aria-label="De verhalen als gewone tekst"></section>
+      <section class="reader" id="lezen" aria-label="De verhalen als gewone tekst"><!--@verhalen--></section>
 
       <section class="sec sec-book" id="het-boek" aria-labelledby="boek-kop">
         <div class="wrap two">
@@ -105,7 +105,7 @@
               <li>Geschreven door Helma Buijs</li>
             </ul>
             <div class="row">
-              <a class="btn btn-solid" href="./boek.html">Bekijk het boek, € 14,95</a>
+              <a class="btn btn-solid" href="./boek.html">Bekijk het boek, {{prijs_boek}}</a>
               <a class="btn" href="#inhoud">Blader erin</a>
             </div>
           </div>
@@ -134,7 +134,7 @@
         <div class="wrap">
           <h2 id="winkel-kop">Winkel</h2>
           <p class="note" data-shipping></p>
-          <ul class="products" data-products></ul>
+          <ul class="products" data-products><!--@kaarten--></ul>
         </div>
       </section>
 
@@ -147,7 +147,7 @@
           </details>
           <details>
             <summary>Wat kost verzenden en wanneer heb ik het?</summary>
-            <p>Verzending binnen Nederland kost € 2,95 en is gratis vanaf € 25. We versturen je bestelling zo snel mogelijk.</p>
+            <p>Verzending binnen Nederland kost {{verzendkosten}} en is gratis vanaf € 25. We versturen je bestelling zo snel mogelijk.</p>
           </details>
           <details>
             <summary>Zijn de figuurtjes handgemaakt?</summary>
@@ -156,6 +156,10 @@
           <details>
             <summary>Kan het als cadeau, met een kaartje erbij?</summary>
             <p>Zeker. In de winkelwagen kun je een tekst voor een persoonlijk kaartje meegeven. Inpakken als cadeau kan daar ook, en dat is gratis.</p>
+          </details>
+          <details>
+            <summary>Kan het direct naar degene die het cadeau krijgt?</summary>
+            <p>Ja. We leveren op het adres dat je bij de bestelling opgeeft. Dat mag een ander adres zijn dan dat van jezelf.</p>
           </details>
           <details>
             <summary>Kan ik ruilen of terugsturen?</summary>

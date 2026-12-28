@@ -174,3 +174,32 @@ body.textmode .hero::before { display: none; }
   .hero::before { -webkit-mask: linear-gradient(transparent 22%, #000 26%, #000 84%, transparent 87%); mask: linear-gradient(transparent 22%, #000 26%, #000 84%, transparent 87%); }
 }
 .poster { cursor: pointer; }
+
+/* Menu: de ondertitel alleen als er ruimte voor is */
+.bar nav a { white-space: nowrap; }
+@media (max-width: 1000px) { .mark span { display: none; } }
+
+/* Laag scherm: liggende telefoon of een ingezoomde laptop */
+@media (max-height: 460px) and (min-aspect-ratio: 85/100) {
+  .hero { height: 100svh; min-height: 280px; }
+  .title { top: calc(var(--bar) + 8px); max-width: 24vw; }
+  .title h1 { font-size: 24px; }
+  .title p { display: none; }
+  .hint { bottom: 8px; padding-block: 4px; font-size: 14px; }
+  .hint strong { font-size: 20px; }
+  .tools, .end, .mode { bottom: 10px; }
+  .hero .btn { min-height: 40px; padding: 0 12px; font-size: 14px; }
+  .long { display: none; }
+  .short { display: inline; }
+}
+/* Kleine telefoon */
+@media (max-width: 350px) and (max-aspect-ratio: 85/100) {
+  .title p { display: none; }
+  .bar .btn { padding: 0 11px; font-size: 14px; }
+}
+/* Staande tablet: de titel mag groter dan op een telefoon */
+@media (min-width: 700px) and (max-aspect-ratio: 85/100) {
+  .title h1 { font-size: 40px; }
+  .title p { font-size: 18px; max-width: 13rem; }
+  .bar nav a:not(.btn):not(.cartbtn) { display: inline; }
+}

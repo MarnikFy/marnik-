@@ -1,7 +1,7 @@
 // Besturing van de pagina. Het 3D boek wordt pas geladen nadat het
 // stilstaande beeld er staat, zodat het eerste beeld er meteen is.
 import './site.js';
-import { book as meta, images, alts, stories, SHEETS, storyStartSpread, storyOfSpread, sizes } from './content.js';
+import { images, stories, SHEETS, storyStartSpread, storyOfSpread } from './content.js';
 import { tocItems } from './pages.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,14 +13,7 @@ const still = params.has('still');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('reduced');
 if (still) document.body.classList.add('still');
 
-// ---- De verhalen als gewone tekst (altijd in de pagina) -----------------
-const blockHtml = (b) =>
-  b.t === 'img'
-    ? `<img src="${images[b.img]}" alt="${alts[b.img]}" loading="lazy" width="${sizes[b.img][0]}" height="${sizes[b.img][1]}" />`
-    : `<p class="${b.t}">${b.text}${b.heart ? ' <span aria-hidden="true">&#9825;</span>' : ''}</p>`;
-$('lezen').innerHTML =
-  stories.map((s) => `<article id="tekst-${s.slug}"><h2>${s.title}</h2>${s.pages.flat().map(blockHtml).join('')}</article>`).join('') +
-  `<p class="more">Het hele verhaal staat in het boek ${meta.fullTitle} van ${meta.author}. <a href="${meta.buyUrl}">Bestel het boek</a></p>`;
+// ---- De verhalen als gewone tekst (staan al in de pagina) ----------------
 $('lezen').querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.remove()));
 
 // Ontbreekt een beeld, dan verdwijnt het zonder kapot icoontje.

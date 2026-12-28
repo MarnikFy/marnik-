@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cadeaupakket: boek en gevilt eikeltje | Briesie</title>
-    <meta name="description" content="Het kinderboek Eikeltje Siem en het betoverende stofje samen met een met de hand gevilt eikeltje. € 17,95." />
+    <meta name="description" content="Het kinderboek Eikeltje Siem en het betoverende stofje samen met een met de hand gevilt eikeltje. {{prijs_cadeaupakket}}." />
     <meta property="og:type" content="product" />
     <meta property="og:locale" content="nl_NL" />
     <meta property="og:site_name" content="Briesie" />
     <meta property="og:title" content="Cadeaupakket: boek en gevilt eikeltje" />
-    <meta property="og:description" content="Het kinderboek Eikeltje Siem en het betoverende stofje samen met een met de hand gevilt eikeltje. € 17,95." />
+    <meta property="og:description" content="Het kinderboek Eikeltje Siem en het betoverende stofje samen met een met de hand gevilt eikeltje. {{prijs_cadeaupakket}}." />
     <meta name="theme-color" content="#fff1b3" />
     <script type="application/ld+json">
 {
@@ -23,7 +23,7 @@
   },
   "offers": {
     "@type": "Offer",
-    "price": "17.95",
+    "price": "{{getal_cadeaupakket}}",
     "priceCurrency": "EUR",
     "itemCondition": "https://schema.org/NewCondition"
   }
@@ -52,14 +52,14 @@
             <p class="kind">Samen</p>
             <h1>Cadeaupakket <span>het boek en een gevilt eikeltje</span></h1>
             <p class="hand">Zo klein, maar toch zo groot.</p>
-            <p class="price">€ 17,95</p>
-            <p class="ship" data-shipping>Verzending binnen Nederland € 2,95, gratis vanaf € 25.</p>
+            <p class="price">{{prijs_cadeaupakket}}</p>
+            <p class="ship" data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</p>
             <button class="btn btn-solid btn-big" type="button" data-add="cadeaupakket">In winkelwagen</button>
             <p class="when">We versturen je bestelling zo snel mogelijk.</p>
             <ul class="facts">
               <li>Het boek Eikeltje Siem en het betoverende stofje, gebonden, 91 bladzijden</li>
               <li>Een eikeltje, met de hand gevilt van zachte wol</li>
-              <li>Los kost dit samen € 18,90</li>
+              <li>Los kost dit samen {{los_samen}}</li>
             </ul>
           </div>
         </div>
@@ -78,7 +78,7 @@
       <section class="sec shop" aria-labelledby="bij-kop">
         <div class="wrap">
           <h2 id="bij-kop">Liever los?</h2>
-          <ul class="products" data-products="boek,wensbuisje,eikeltje"></ul>
+          <ul class="products" data-products="boek,wensbuisje,eikeltje"><!--@kaarten boek,wensbuisje,eikeltje--></ul>
         </div>
       </section>
     </main>

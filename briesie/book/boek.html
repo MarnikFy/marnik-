@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Eikeltje Siem en het betoverende stofje kopen | Briesie</title>
-    <meta name="description" content="Het kinderboek Eikeltje Siem en het betoverende stofje van Helma Buijs. Gebonden, 91 bladzijden, voor 6 tot 9 jaar. € 14,95." />
+    <meta name="description" content="Het kinderboek Eikeltje Siem en het betoverende stofje van Helma Buijs. Gebonden, 91 bladzijden, voor 6 tot 9 jaar. {{prijs_boek}}." />
     <meta property="og:type" content="product" />
     <meta property="og:locale" content="nl_NL" />
     <meta property="og:site_name" content="Briesie" />
@@ -26,7 +26,7 @@
         "publisher": { "@type": "Organization", "name": "Boekengilde" },
         "datePublished": "2024",
         "typicalAgeRange": "6-9",
-        "offers": { "@type": "Offer", "price": "14.95", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition" }
+        "offers": { "@type": "Offer", "price": "{{getal_boek}}", "priceCurrency": "EUR", "itemCondition": "https://schema.org/NewCondition" }
       }
     </script>
     <link rel="stylesheet" href="./src/style.css" />
@@ -53,8 +53,8 @@
             <p class="by">Helma Buijs</p>
             <p class="hand">Zo klein, maar toch zo groot.</p>
 
-            <p class="price">€ 14,95</p>
-            <p class="ship" data-shipping>Verzending binnen Nederland € 2,95, gratis vanaf € 25.</p>
+            <p class="price">{{prijs_boek}}</p>
+            <p class="ship" data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</p>
 
             <button class="btn btn-solid btn-big" type="button" data-add="boek">In winkelwagen</button>
             <p class="when">We versturen je bestelling zo snel mogelijk.</p>
@@ -100,7 +100,7 @@
       <section class="sec shop" aria-labelledby="bij-kop">
         <div class="wrap">
           <h2 id="bij-kop">Past er goed bij</h2>
-          <ul class="products" data-products="cadeaupakket,wensbuisje,eikeltje"></ul>
+          <ul class="products" data-products="cadeaupakket,wensbuisje,eikeltje"><!--@kaarten cadeaupakket,wensbuisje,eikeltje--></ul>
         </div>
       </section>
     </main>

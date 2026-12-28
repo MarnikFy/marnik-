@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Wensbuisje met gevilt figuurtje | Briesie</title>
-    <meta name="description" content="Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje. Handgemaakt door Helma Buijs. € 6,95." />
+    <meta name="description" content="Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje. Handgemaakt door Helma Buijs. {{prijs_wensbuisje}}." />
     <meta property="og:type" content="product" />
     <meta property="og:locale" content="nl_NL" />
     <meta property="og:site_name" content="Briesie" />
     <meta property="og:title" content="Wensbuisje met gevilt figuurtje" />
-    <meta property="og:description" content="Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje. Handgemaakt door Helma Buijs. € 6,95." />
+    <meta property="og:description" content="Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje. Handgemaakt door Helma Buijs. {{prijs_wensbuisje}}." />
     <meta name="theme-color" content="#fff1b3" />
     <script type="application/ld+json">
 {
@@ -23,7 +23,7 @@
   },
   "offers": {
     "@type": "Offer",
-    "price": "6.95",
+    "price": "{{getal_wensbuisje}}",
     "priceCurrency": "EUR",
     "itemCondition": "https://schema.org/NewCondition"
   }
@@ -49,8 +49,8 @@
             <p class="kind">Handgemaakt</p>
             <h1>Wensbuisje <span>met gevilt figuurtje</span></h1>
             <p class="lead-s">Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje. Een lief klein cadeau.</p>
-            <p class="price">€ 6,95</p>
-            <p class="ship" data-shipping>Verzending binnen Nederland € 2,95, gratis vanaf € 25.</p>
+            <p class="price">{{prijs_wensbuisje}}</p>
+            <p class="ship" data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</p>
             <button class="btn btn-solid btn-big" type="button" data-add="wensbuisje">In winkelwagen</button>
             <p class="when">We versturen je bestelling zo snel mogelijk.</p>
             <ul class="facts">
@@ -65,7 +65,7 @@
       <section class="sec shop" aria-labelledby="bij-kop">
         <div class="wrap">
           <h2 id="bij-kop">Past er goed bij</h2>
-          <ul class="products" data-products="cadeaupakket,boek,eikeltje"></ul>
+          <ul class="products" data-products="cadeaupakket,boek,eikeltje"><!--@kaarten cadeaupakket,boek,eikeltje--></ul>
         </div>
       </section>
     </main>
