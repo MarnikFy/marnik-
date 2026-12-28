@@ -11,7 +11,7 @@
     <meta property="og:site_name" content="Briesie" />
     <meta property="og:title" content="Eikeltje Siem en het betoverende stofje" />
     <meta property="og:description" content="Het kinderboek van Helma Buijs, voor 6 tot 9 jaar. Zo klein, maar toch zo groot." />
-    <meta name="theme-color" content="#fff3bf" />
+    <meta name="theme-color" content="#fff1b3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -42,7 +42,7 @@
       <section class="hero" id="boek" aria-label="Het boek">
         <picture>
           <source media="(max-aspect-ratio: 85/100)" srcset="/poster-tall.webp" />
-          <img class="poster" id="poster" src="/poster-wide.webp" alt="Het boek Eikeltje Siem en het betoverende stofje, met Siem ernaast" />
+          <img class="poster" id="poster" src="/poster-wide.webp" width="2880" height="1664" fetchpriority="high" alt="Het boek Eikeltje Siem en het betoverende stofje, met het groene monster en Siem ernaast" />
         </picture>
         <div class="stage" id="stage"></div>
 
@@ -77,19 +77,21 @@
         <p class="live" id="live" aria-live="polite"></p>
       </section>
 
-      <a class="buybar" href="./boek.html">
-        <img src="/echt/kaft.webp" alt="" width="44" height="63" onerror="this.remove()" />
-        <span class="bb-text"><strong>Het boek</strong><span>Gebonden, 91 bladzijden</span></span>
+      <div class="buybar">
+        <a class="bb-link" href="./boek.html">
+          <img src="/echt/kaft-klein.webp" alt="" width="44" height="63" />
+          <span class="bb-text"><strong>Het boek</strong><span>Gebonden, 91 bladzijden</span></span>
+        </a>
         <span class="bb-price">€ 14,95</span>
-        <span class="btn btn-solid">Bestel het boek</span>
-      </a>
+        <button class="btn btn-solid" type="button" data-add="boek">In winkelwagen</button>
+      </div>
 
       <section class="reader" id="lezen" aria-label="De verhalen als gewone tekst"></section>
 
       <section class="sec sec-book" id="het-boek" aria-labelledby="boek-kop">
         <div class="wrap two">
           <div class="pic">
-            <img class="frame" src="/echt/kaft.webp" alt="De kaft van Eikeltje Siem en het betoverende stofje" loading="lazy" width="1024" height="1472" />
+            <img class="frame" src="/echt/kaft.webp" srcset="/echt/kaft-klein.webp 480w, /echt/kaft.webp 1024w" sizes="(min-width: 820px) 400px, 70vw" alt="De kaft van Eikeltje Siem en het betoverende stofje" loading="lazy" width="1024" height="1472" />
             <img class="pop" src="/echt/figuur-groen.webp" alt="" loading="lazy" width="529" height="560" />
           </div>
           <div class="copy">

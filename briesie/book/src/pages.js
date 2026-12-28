@@ -126,7 +126,7 @@ function block(ctx, b, x, y, w, paint) {
     return y + 26;
   }
   if (b.t === 'tag') {
-    ctx.font = `italic 800 ${BODY + 4}px ${FONT}`;
+    ctx.font = `800 ${BODY + 4}px ${FONT}`;
     ctx.fillStyle = colors.leaf;
     for (const l of wrap(ctx, b.text, w)) {
       if (paint) ctx.fillText(l, x, y + BODY);
@@ -151,7 +151,7 @@ function block(ctx, b, x, y, w, paint) {
     return y + lines.length * 84 + 36;
   }
   if (b.t === 'note') {
-    ctx.font = `italic 500 30px ${FONT}`;
+    ctx.font = `500 30px ${FONT}`;
     ctx.fillStyle = colors.soft;
     for (const l of wrap(ctx, b.text, w)) {
       if (paint) ctx.fillText(l, x, y + 30);
@@ -277,7 +277,7 @@ export function drawInsideFront() {
   ctx.font = `900 130px ${FONT}`;
   ctx.fillText(book.brand, TEX_W / 2, 470);
   ctx.fillStyle = colors.pink;
-  ctx.font = `italic 800 44px ${FONT}`;
+  ctx.font = `800 44px ${FONT}`;
   wrap(ctx, book.brandLine, TEX_W - 320).forEach((l, i) => ctx.fillText(l, TEX_W / 2, 560 + i * 60));
   if (imgs.siem) {
     const h = 340;

@@ -32,10 +32,10 @@ function tex(canvas, renderer) {
   return t;
 }
 
-export function createBook(container, { reduced = false, imgs = {} } = {}) {
+export function createBook(container, { reduced = false, imgs = {}, zuinig = false } = {}) {
   draw.setImages(imgs);
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(zuinig ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.domElement.className = 'book-canvas';
@@ -184,7 +184,7 @@ export function createBook(container, { reduced = false, imgs = {} } = {}) {
   const plush = [];
   const blobTex = tex(draw.drawBlob(), renderer);
   [
-    { img: imgs.green, label: 'Monster', tint: '#9cc46a', w: 0.58, wide: [-1.02, 0.0], tall: [-0.4, 1.06] },
+    { img: imgs.green, label: 'Monster', tint: '#9cc46a', w: 0.6, wide: [-1.2, 0.5], tall: [-0.4, 1.06] },
     { img: imgs.siem, label: 'Siem', tint: '#e2b07a', w: 0.46, wide: [1.0, 0.3], tall: [0.46, 1.08] },
   ].forEach((d, i) => {
     const src = d.img || draw.drawFigure(d.label, d.tint);
@@ -219,8 +219,6 @@ export function createBook(container, { reduced = false, imgs = {} } = {}) {
     scene.add(m);
     return m;
   });
-  const twinkle = dustTex ? new Mesh(dustGeo, dustMat()) : null;
-  if (twinkle) { twinkle.renderOrder = 5; scene.add(twinkle); }
 
   // ---- Toestand ---------------------------------------------------------
   const S = {
@@ -343,14 +341,6 @@ export function createBook(container, { reduced = false, imgs = {} } = {}) {
       m.position.set(S.shift + 0.45 + u.dx * q, 0.18 + u.dy * q, u.dz * q);
       m.quaternion.copy(camera.quaternion);
     }
-    if (twinkle) {
-      const show = mode === 'closed';
-      twinkle.visible = show;
-      twinkle.material.opacity = show ? (reduced ? 0.85 : 0.65 + 0.3 * Math.sin(time * 2.1)) : 0;
-      twinkle.scale.setScalar(0.2 * (reduced ? 1 : 0.9 + 0.16 * Math.sin(time * 2.1 + 1)));
-      twinkle.position.set(0.5, 0, -H * 0.5).applyAxisAngle(up, rig.rotation.y).setY(rig.position.y + 0.1);
-      twinkle.quaternion.copy(camera.quaternion);
-    }
     // Krap dieptebereik rond het boek. Sommige telefoons meten diepte in maar
     // 16 bits, en dan schemert de kaft anders door de bladzijden heen.
     const near = Math.max(0.5, S.dist - 2.6);
@@ -382,7 +372,7 @@ export function createBook(container, { reduced = false, imgs = {} } = {}) {
   function frame(now) {
     raf = requestAnimationFrame(frame);
     if (!visible) return;
-    if (!dirty && !(mode === 'closed' && !reduced)) return;
+    if (!dirty && !(mode === 'closed' && !reduced && !zuinig)) return;
     dirty = false;
     apply((now - t0) / 1000);
     renderer.render(scene, camera);

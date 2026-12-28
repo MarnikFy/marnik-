@@ -22,7 +22,8 @@ De stappen komen uit `PROMPT-AFMAKEN.md`.
 | 2 | De andere productpagina's, de winkelwagen en het doorsturen naar de kassa | Klaar; de kassa wacht op de gegevens uit Shopify, tot dan bestellen per mail |
 | 3 | Vaste pagina's en de footer afmaken | Klaar; bedrijfsgegevens staan gemarkeerd als ontbrekend |
 | 4 | Vindbaarheid: titels, productgegevens, sitemap | Klaar; sitemap gaat uit van briesie.nl |
-| 5 | Afwerking en controles | Klaar, behalve Lighthouse en de test met vijf moeders |
+| 5 | Afwerking en controles | Klaar, behalve de test op echte telefoons en met vijf moeders |
+| 6 | Klaar voor publicatie: bedrijfsgegevens op één plek, herroepingsformulier, controle vooraf, zip voor de hosting | Gebouwd; wacht op de gegevens, zie `PUBLICEREN.md` |
 
 Keuze die afwijkt van het oude plan: geen volledig Shopify-thema. De site blijft zoals hij is en Shopify doet alleen de kassa. Dit wacht nog op akkoord.
 

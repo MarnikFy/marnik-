@@ -10,7 +10,7 @@
     <meta property="og:site_name" content="Briesie" />
     <meta property="og:title" content="Contact" />
     <meta property="og:description" content="Een vraag over het boek, een cadeau of je bestelling bij Briesie? Mail gerust." />
-    <meta name="theme-color" content="#fff3bf" />
+    <meta name="theme-color" content="#fff1b3" />
     <link rel="stylesheet" href="./src/style.css" />
     <link rel="stylesheet" href="./src/site.css" />
   </head>
@@ -24,8 +24,14 @@
         <a class="back" href="./index.html">Terug naar Briesie</a>
         <h1>Contact</h1>
         <p class="lead">Stuur gerust een berichtje. We denken graag met je mee over een cadeau of een bestelling.</p>
-        <p class="big-mail"><a class="mail" href="mailto:nico@masero.nl">nico@masero.nl</a></p>
-        <p class="todo">Nog aan te vullen: handelsnaam, adres, KvK-nummer en btw-nummer. Een webwinkel moet die op de site zetten.</p>
+        <p class="big-mail"><a class="mail" href="mailto:{{email}}">{{email}}</a></p>
+        <h2>Onze gegevens</h2>
+        <dl class="specs">
+          <div><dt>Handelsnaam</dt><dd>{{handelsnaam}}</dd></div>
+          <div><dt>Adres</dt><dd>{{adres}}</dd></div>
+          <div><dt>KvK-nummer</dt><dd>{{kvk}}</dd></div>
+          <div><dt>Btw-nummer</dt><dd>{{btw}}</dd></div>
+        </dl>
         <p class="row"><a class="btn" href="./index.html#vragen">Veelgestelde vragen</a> <a class="btn" href="./verzending.html">Verzending</a> <a class="btn" href="./retour.html">Retour</a></p>
       </div>
     </main>

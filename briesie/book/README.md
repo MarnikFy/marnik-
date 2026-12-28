@@ -1,30 +1,35 @@
-# Het 3D boek (prototype)
+# De website van Briesie
 
-Los prototype van het boek uit `../STORYBOARD.md`. De kaft, de figuurtjes, het stofje en de gegevens van het boek zijn echt. De tekst in het boek en de producten in de winkel zijn nog placeholder. Zie `../INHOUD.md`.
+De hele site, met het 3D boek uit `../STORYBOARD.md` als hero. De kaft, de figuurtjes, het stofje en de gegevens van het boek zijn echt. De verhalen en producten komen uit de bronnen in `../INHOUD.md`. Online zetten: `../PUBLICEREN.md`.
 
 ## Draaien
 
 ```
 npm install
-npm run monster    # maakt het groene monster vrijstaand en zet hem rechtop
+npm run monster    # zet het groene monster rechtop, zoals op de kaft
+npm run afgeleid   # kleine beelden, pictogram en deelplaatje
 npm run assets     # zet de echte beelden uit ../bestanden-lokaal/ om naar public/echt/
 npm run dev        # ontwikkelen, op http://localhost:5173
 npm run build      # bouwt naar dist/
 npm run preview    # toont dist/ op http://localhost:4173
 npm run poster     # maakt het stilstaande beeld opnieuw (preview moet draaien)
 npm run verify     # loopt de hele route en toetst het budget (preview moet draaien)
+npm run klaar      # noemt wat er nog ontbreekt voor publicatie
+npm run publiceren # controleert, bouwt en maakt briesie-website.zip
 ```
 
 ## Wat waar staat
 
 | Bestand | Wat |
 |---|---|
-| `src/content.js` | De gegevens van het boek (echt) en de tekst van de verhalen (placeholder) |
+| `src/content.js` | De gegevens van het boek en de tekst van de verhalen |
 | `src/pages.js` | Zet de kaftfoto op de kaft en tekent de placeholder-bladzijden. Vervalt grotendeels zodra de bladzijden uit het drukbestand komen. |
 | `scripts/assets.mjs` | Maakt lichte webversies van de echte beelden |
 | `src/book3d.js` | Het boek: kaft met twee scharnieren, buigende bladzijden, camera en bewegingen |
-| `*.html` | De homepage, vier productpagina's, vijf vaste pagina's en een 404 |
+| `*.html` | De homepage, vier productpagina's, zes vaste pagina's en een 404 |
 | `src/site.js` | Productkaartjes en de winkelwagen, op elke pagina |
+| `src/bedrijf.js` | Handelsnaam, adres, KvK, btw en meer; komt op alle pagina's |
+| `src/herroepen.js` | Het formulier om een aankoop te herroepen |
 | `src/shop.js` | Het enige bestand voor de kassa: Shopify-adres en variantnummers |
 | `src/partials/` | De kop en de voet, die in elke pagina terugkomen |
 | `src/site.css` | De vormgeving van alles onder het boek, de productpagina en de voet |
@@ -46,8 +51,9 @@ npm run verify     # loopt de hele route en toetst het budget (preview moet draa
 
 * Getest in een cloudbrowser zonder grafische kaart. Vloeiendheid op een echte telefoon is nog niet gemeten.
 * Het stilstaande beeld is gemaakt op twee schermformaten. Op andere formaten sluit het niet exact aan op het 3D beeld. De overvloeier vangt dat op.
+* Heeft een toestel geen grafische kaart, dan staat eerst het stilstaande beeld er en laadt het 3D boek pas bij een tik.
 * Meekantelen met de telefoon zit er nog niet in.
-* Het boek heeft nu 7 vellen. Bij een dikker boek moeten de vellen buiten beeld samengevoegd worden tot een blok.
+* Het boek heeft nu 4 vellen. Bij een dikker boek moeten de vellen buiten beeld samengevoegd worden tot een blok.
 
 ## Deelbare testpagina
 
@@ -55,7 +61,7 @@ npm run verify     # loopt de hele route en toetst het budget (preview moet draa
 ARTIFACT=1 npm run build && node scripts/artifact.mjs
 ```
 
-Dit maakt `dist/artifact.html` met het lettertype in de CSS. Adressen zijn in het prototype `#inhoud` en `#verhaal-1`. In de echte site worden dat gewone adressen per verhaal.
+Dit maakt `dist/artifact.html` met het lettertype in de CSS.
 
 ## De echte beelden
 

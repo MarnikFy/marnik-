@@ -32,13 +32,14 @@ Gevonden in je uploads bij Higgsfield (juni 2026). Ze staan lokaal in `bestanden
 |---|---|---|
 | `kaft-foto.jpg` | Foto van de voorkant van het boek, 1128 bij 1600 pixels | De kaft van het 3D boek en het product in de winkel |
 | `siem.png` | Eikeltje Siem, vrijstaand | Figuurtje naast het boek |
-| `monster-blauw.jpg` | Het groene monster, getekend op een blauwe achtergrond | Bron voor het figuurtje naast het boek |
-| `figuur-groen.png` | Het groene monster, vrijgemaakt uit die tekening en rechtop gezet | Figuurtje naast het boek en in de verhalen |
+| `figuur-groen-bron.png` | Het groene monster, vrijstaand, in dezelfde houding als op de kaft | Bron voor het figuurtje naast het boek |
+| `figuur-groen.webp` | Dezelfde tekening, rechtop gezet | Figuurtje naast het boek en in de verhalen |
 | `stofje.png` | Gouden glinstering | Het betoverende stofje bij het openen |
 
 Wat je over deze beelden moet weten:
 * **De kaft is een telefoonfoto.** Ik heb hem lichter en neutraler gemaakt, zodat wit weer wit is. De kleuren zijn dus een benadering van de druk.
-* **Het groene monster komt nu uit de tekening op blauw.** Ik heb de achtergrond weggehaald en hem 60 graden gedraaid, zodat hij rechtop staat. Zijn haar is rood, op de kaft is het roze.
+* **Het groene monster komt uit de vrijstaande tekening** en is 86 graden gedraaid. Hij loopt nu precies zoals op de kaft, met beide voeten op de grond. In de eerdere tekening op blauw was zijn houding anders en leek hij te vallen. Zijn haar is rood, op de kaft is het roze.
+* **Siem en het monster zijn digitale versies van de tekeningen op de kaft.** Of Helma ze zelf zo tekende of dat ze met een AI-programma zijn nagemaakt, weet ik niet. Is het dat laatste, vraag haar dan of ze zo op de site mogen, of vervang ze door scans.
 * **Van het stofje heb ik de grijze waas weggehaald**, zodat het op een lichte pagina niet als rook oogt.
 
 ## Kleuren en letter
@@ -114,14 +115,16 @@ Dit is nog placeholder op de site, of nog onbekend.
 5. **De tekeningen uit het boek**, het liefst als scan of uit het drukbestand.
 6. **De achterkant en de rug van het boek**, voor het 3D boek.
 7. **Echte reacties van lezers**, met naam en toestemming.
-8. **Bedrijfsgegevens** voor de verplichte pagina's: naam, KvK, btw-nummer, retouradres.
+8. **Bedrijfsgegevens** voor de verplichte pagina's: handelsnaam, eigenaar, adres, KvK, btw-nummer, retouradres.
 9. **Toestemming van Helma** voor het gebruik van tekst en tekeningen op de site en op producten.
 10. **Voor de kassa**: het adres van de Shopify-winkel en per product het variantnummer. Die komen in `book/src/shop.js`.
 11. **Verzending**: de vervoerder, de gebruikelijke levertijd in dagen, en of bestellen vanuit België kan.
 12. **Wensbuisje**: kun je kiezen welk figuurtje erin zit, en hoe gaan de lampjes aan (batterij)?
 13. **Betaalmanieren**, voor in de voet zodra Shopify werkt.
 
-Op de site staat bij elk ontbrekend punt een roze gestippeld vak "Nog aan te vullen". `npm run verify` telt ze.
+14. **De juiste prijs van het boek.** Bij Boekengilde stond € 17,95, op de oude site € 14,95. Voor Nederlandse boeken geldt een vaste prijs, die de uitgever vastlegt. Wijkt € 14,95 daarvan af, dan mag het boek niet voor die prijs verkocht worden. Ook de korting in het cadeaupakket hangt hiervan af. Vraag het na bij Boekengilde.
+
+Bedrijfsgegevens vul je één keer in, in `book/src/bedrijf.js`. Wat leeg is, staat op de site als roze vak. `npm run klaar` noemt wat er nog mist en `npm run publiceren` weigert zolang iets verplichts ontbreekt. De alinea "Want ... detail" staat niet meer als leeg vak in het boek; heb je de tekst, dan kan hij er weer in.
 
 ## Gezocht en niet gevonden
 

@@ -10,6 +10,7 @@ const sizes = { wide: { width: 1440, height: 900 }, tall: { width: 390, height: 
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const [name, viewport] of Object.entries(sizes)) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2 });
+  await ctx.addInitScript(() => { window.__direct = true; }); // het 3D boek meteen laden, zoals op een toestel met grafische kaart
   const page = await ctx.newPage();
   await page.goto(base + '?still', { waitUntil: 'load' });
   await page.waitForFunction(() => window.__briesie?.ready, null, { timeout: 60000 });

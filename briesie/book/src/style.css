@@ -160,3 +160,17 @@ body.still .bar, body.still .hint, body.still .mode, body.still .ui, body.still 
   html { scroll-behavior: auto; }
   .progress span { transition: none; }
 }
+
+/* Nunito heeft geen echte cursief: niet namaken door letters scheef te trekken. */
+html { font-synthesis-style: none; }
+
+/* De spatjes blijven weg achter de titel en de uitnodiging, zodat tekst rustig leest. */
+.hero { background: none; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url("./spatjes.svg") center / cover no-repeat;
+  -webkit-mask: radial-gradient(ellipse 46% 40% at 0 0, transparent 82%, #000 100%), radial-gradient(ellipse 24% 26% at 50% 100%, transparent 78%, #000 100%); -webkit-mask-composite: source-in;
+  mask: radial-gradient(ellipse 46% 40% at 0 0, transparent 82%, #000 100%), radial-gradient(ellipse 24% 26% at 50% 100%, transparent 78%, #000 100%); mask-composite: intersect; }
+body.textmode .hero::before { display: none; }
+@media (max-aspect-ratio: 85/100) {
+  .hero::before { -webkit-mask: linear-gradient(transparent 22%, #000 26%, #000 84%, transparent 87%); mask: linear-gradient(transparent 22%, #000 26%, #000 84%, transparent 87%); }
+}
+.poster { cursor: pointer; }

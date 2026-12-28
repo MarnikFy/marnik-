@@ -1,7 +1,7 @@
 // Besturing van de pagina. Het 3D boek wordt pas geladen nadat het
 // stilstaande beeld er staat, zodat het eerste beeld er meteen is.
 import './site.js';
-import { book as meta, images, alts, stories, SHEETS, storyStartSpread, storyOfSpread } from './content.js';
+import { book as meta, images, alts, stories, SHEETS, storyStartSpread, storyOfSpread, sizes } from './content.js';
 import { tocItems } from './pages.js';
 
 const $ = (id) => document.getElementById(id);
@@ -16,7 +16,7 @@ if (still) document.body.classList.add('still');
 // ---- De verhalen als gewone tekst (altijd in de pagina) -----------------
 const blockHtml = (b) =>
   b.t === 'img'
-    ? `<img src="${images[b.img]}" alt="${alts[b.img]}" loading="lazy" />`
+    ? `<img src="${images[b.img]}" alt="${alts[b.img]}" loading="lazy" width="${sizes[b.img][0]}" height="${sizes[b.img][1]}" />`
     : `<p class="${b.t}">${b.text}${b.heart ? ' <span aria-hidden="true">&#9825;</span>' : ''}</p>`;
 $('lezen').innerHTML =
   stories.map((s) => `<article id="tekst-${s.slug}"><h2>${s.title}</h2>${s.pages.flat().map(blockHtml).join('')}</article>`).join('') +
@@ -49,6 +49,22 @@ function hasWebGL() {
     return !!(c.getContext('webgl2') || c.getContext('webgl'));
   } catch {
     return false;
+  }
+}
+// Zonder grafische kaart tekent de processor het boek, en dat maakt de hele pagina
+// traag. Dan staat eerst het stilstaande beeld er en komt het 3D boek pas bij een tik.
+function traag() {
+  if (window.__direct || still) return false;
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+    if (!gl) return true;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const naam = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return /swiftshader|llvmpipe|software|basic render/i.test(naam);
+  } catch {
+    return true;
   }
 }
 
@@ -246,11 +262,6 @@ function bindKeys() {
 
 // ---- Start --------------------------------------------------------------
 async function start() {
-  if (!hasWebGL()) {
-    setTextMode(true);
-    modeBtn.hidden = true;
-    return;
-  }
   // Het lettertype moet er zijn voordat de bladzijden getekend worden.
   const font = Promise.all([document.fonts.load('800 40px "Nunito Variable"'), document.fonts.load('500 40px "Nunito Variable"')]).catch(() => {});
   // De echte beelden. Ontbreekt er een, dan tekent het boek een placeholder.
@@ -258,7 +269,7 @@ async function start() {
   const names = Object.keys(images);
   const [loaded, { createBook }] = await Promise.all([Promise.all(names.map((n) => load(images[n]))), import('./book3d.js'), font]);
   const imgs = Object.fromEntries(names.map((n, i) => [n, loaded[i]]));
-  book = createBook(stage, { reduced, imgs });
+  book = createBook(stage, { reduced, imgs, zuinig: zuinig });
   book.on('change', render);
   bindPointer();
   bindKeys();
@@ -279,7 +290,7 @@ async function start() {
     seen = sessionStorage.getItem('briesie-intro') === '1';
     sessionStorage.setItem('briesie-intro', '1');
   } catch {}
-  if (!seen && !still && book.state().mode === 'closed') book.intro();
+  if (!seen && !still && !zuinig && book.state().mode === 'closed') book.intro();
 
   window.__briesie = {
     book,
@@ -291,5 +302,26 @@ async function start() {
   };
 }
 
-const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
-idle(() => start());
+const zuinig = traag();
+if (!hasWebGL()) {
+  setTextMode(true);
+  modeBtn.hidden = true;
+} else if (zuinig && parseRoute()?.kind !== 'story' && parseRoute()?.kind !== 'toc') {
+  let bezig = false;
+  const alsnog = async (actie) => {
+    if (bezig) return;
+    bezig = true;
+    $('open').querySelector('span').textContent = 'het boek wordt geladen';
+    window.removeEventListener('hashchange', viaAdres);
+    await start();
+    actie();
+  };
+  const viaAdres = () => ['toc', 'story'].includes(parseRoute()?.kind) && alsnog(applyRoute);
+  const tik = () => alsnog(() => book.open());
+  $('open').addEventListener('click', tik, { once: true });
+  stage.addEventListener('click', tik, { once: true });
+  window.addEventListener('hashchange', viaAdres);
+} else {
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
+  idle(() => start());
+}

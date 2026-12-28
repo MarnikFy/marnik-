@@ -12,13 +12,15 @@ const KEY = 'briesie-winkelwagen';
 // ---- Productkaartjes ------------------------------------------------------
 const noImg = (img) => img.replaceWith(Object.assign(document.createElement('div'), { className: 'ph', innerHTML: '<span>foto volgt</span>' }));
 
-function cardHtml(p) {
+function cardHtml(p, groot) {
   const pic = p.duo
     ? `<div class="duo"><img src="${p.duo[0]}" alt="" loading="lazy" /><img src="${p.duo[1]}" alt="" loading="lazy" /></div>`
+    : p.tekening
+      ? `<div class="draw"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy" width="553" height="560" /><span>tekening, foto volgt</span></div>`
     : p.img
       ? `<img src="${p.img}" alt="${esc(p.alt || p.name)}" loading="lazy" />`
       : '<div class="ph"><span>foto volgt</span></div>';
-  return `<li><div class="card${p.big ? ' big' : ''}">
+  return `<li><div class="card${groot && p.big ? ' big' : ''}">
     <a class="card-link" href="${p.url}">${pic}<span class="txt"><small class="kind">${p.tag}</small><strong>${esc(p.name)}</strong><small>${esc(p.text)}</small><span class="price">${euro(p.price)}</span></span></a>
     <button class="btn add" type="button" data-add="${p.id}" aria-label="${esc(p.short)} in winkelwagen">In winkelwagen</button>
   </div></li>`;
@@ -26,7 +28,7 @@ function cardHtml(p) {
 
 export function renderCards(list, ids) {
   const items = ids ? ids.map((id) => productById[id]).filter(Boolean) : products;
-  list.innerHTML = items.map(cardHtml).join('');
+  list.innerHTML = items.map((p) => cardHtml(p, !ids)).join('');
   list.querySelectorAll('img').forEach((img) => (img.complete && !img.naturalWidth && img.src ? noImg(img) : img.addEventListener('error', () => noImg(img))));
 }
 

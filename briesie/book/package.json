@@ -12,7 +12,10 @@
     "poster": "node scripts/poster.mjs",
     "verify": "node scripts/verify.mjs",
     "teksten": "node scripts/teksten.mjs",
-    "shots": "node scripts/pages-shots.mjs"
+    "shots": "node scripts/pages-shots.mjs",
+    "afgeleid": "node scripts/afgeleid.mjs",
+    "klaar": "node scripts/klaar.mjs",
+    "publiceren": "node scripts/klaar.mjs && PUBLIEK=1 vite build && node scripts/inpakken.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",

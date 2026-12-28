@@ -3,6 +3,8 @@
 // het boek komen uit de bibliotheekcatalogus en van de kaft. De teksten van
 // Helma komen letterlijk uit haar aantekeningen. Zie ../../INHOUD.md.
 
+import { bedrijf } from './bedrijf.js';
+
 export const book = {
   brand: 'Briesie',
   brandLine: 'Van naaldfiguurtjes tot mijn eigen kinderboek',
@@ -19,7 +21,7 @@ export const book = {
   // Verhouding van één bladzijde (breedte : hoogte), afgeleid van de kaft.
   pageRatio: 1.42,
   buyUrl: './boek.html',
-  email: 'nico@masero.nl',
+  email: bedrijf.email,
 };
 
 // De beelden staan in public/echt/ en niet in git. Ontbreken ze, dan tekent
@@ -30,6 +32,8 @@ export const images = {
   siem: './echt/siem.webp',
   dust: './echt/stofje.webp',
 };
+// Breedte en hoogte, zodat de pagina niet verspringt tijdens het laden.
+export const sizes = { cover: [1024, 1472], green: [536, 640], siem: [553, 560], dust: [320, 269] };
 export const alts = {
   cover: 'De kaft van Eikeltje Siem en het betoverende stofje',
   green: 'Het groene monster uit het boek',
@@ -39,7 +43,7 @@ export const alts = {
 
 // Elk verhaal is één spread: een linker- en een rechterbladzijde.
 // Soorten blokken: p (alinea), tag (regel in handschrift-stijl), big (grote
-// regel), img (beeld), note (opmerking over wat nog ontbreekt).
+// regel), img (beeld).
 export const stories = [
   {
     slug: 'waar-het-begon',
@@ -66,9 +70,7 @@ export const stories = [
         { t: 'tag', text: 'Van naaldfiguurtjes tot mijn eigen kinderboek' },
       ],
       [
-        { t: 'img', img: 'green', h: 380 },
-        // PLACEHOLDER: deze alinea stond op de oude site en is nog niet aangeleverd.
-        { t: 'note', text: 'Hier komt de alinea van Helma die begint met "Want" en eindigt op "detail".' },
+        { t: 'img', img: 'green', h: 560 },
         { t: 'big', text: 'Welkom in mijn wereld', heart: true },
       ],
     ],
@@ -117,10 +119,10 @@ export const storyOfSpread = (s) => (s >= 1 && s <= stories.length ? s - 1 : -1)
 // eikeltje hebben nog geen eigen foto. De prijzen staan ook in de HTML van de
 // productpagina's; scripts/verify.mjs controleert dat ze gelijk zijn.
 export const products = [
-  { id: 'cadeaupakket', name: 'Cadeaupakket: boek en gevilt eikeltje', short: 'Cadeaupakket', tag: 'Samen', price: 17.95, duo: ['./echt/kaft.webp', './echt/siem.webp'], big: true, url: './cadeaupakket.html', text: 'Het boek samen met een handgemaakt gevilt eikeltje.' },
-  { id: 'boek', name: 'Eikeltje Siem en het betoverende stofje', short: 'Het boek', tag: 'Het boek', price: 14.95, img: './echt/kaft.webp', alt: 'De kaft van het boek', url: './boek.html', text: 'Het kinderboek van Helma Buijs. Gebonden, 91 bladzijden.', eigen: true },
-  { id: 'wensbuisje', name: 'Wensbuisje met gevilt figuurtje', short: 'Wensbuisje', tag: 'Handgemaakt', price: 6.95, img: './echt/wensbuisje-1.webp', alt: 'Drie wensbuisjes met gevilte figuurtjes', url: './wensbuisje.html', text: 'Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje.' },
-  { id: 'eikeltje', name: 'Gevilt eikeltje', short: 'Gevilt eikeltje', tag: 'Handgemaakt', price: 3.95, img: '', url: './eikeltje.html', text: 'Met de hand gevilt. Geen twee zijn precies hetzelfde.', eigen: true },
+  { id: 'cadeaupakket', name: 'Cadeaupakket: boek en gevilt eikeltje', short: 'Cadeaupakket', tag: 'Samen', price: 17.95, duo: ['./echt/kaft-klein.webp', './echt/siem.webp'], big: true, url: './cadeaupakket.html', text: 'Het boek samen met een handgemaakt gevilt eikeltje.' },
+  { id: 'boek', name: 'Eikeltje Siem en het betoverende stofje', short: 'Het boek', tag: 'Het boek', price: 14.95, img: './echt/kaft-klein.webp', alt: 'De kaft van het boek', url: './boek.html', text: 'Het kinderboek van Helma Buijs. Gebonden, 91 bladzijden.', eigen: true },
+  { id: 'wensbuisje', name: 'Wensbuisje met gevilt figuurtje', short: 'Wensbuisje', tag: 'Handgemaakt', price: 6.95, img: './echt/wensbuisje-1-klein.webp', alt: 'Drie wensbuisjes met gevilte figuurtjes', url: './wensbuisje.html', text: 'Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje.' },
+  { id: 'eikeltje', name: 'Gevilt eikeltje', short: 'Gevilt eikeltje', tag: 'Handgemaakt', price: 3.95, img: './echt/siem.webp', alt: 'Tekening van Eikeltje Siem', tekening: true, url: './eikeltje.html', text: 'Met de hand gevilt. Geen twee zijn precies hetzelfde.', eigen: true },
 ];
 export const productById = Object.fromEntries(products.map((p) => [p.id, p]));
 export const shipping = { cost: 2.95, freeFrom: 25 };

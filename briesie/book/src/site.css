@@ -109,7 +109,10 @@ details p { padding-bottom: 18px; }
 @media (max-width: 719px) { .foot-siem { width: 84px; bottom: -18px; } .foot { padding-bottom: 72px; } }
 
 /* Productpagina */
-body.page { background: var(--bg) url("./spatjes.svg") center top / 1600px auto no-repeat; }
+body.page { background: var(--bg); position: relative; }
+/* Spatjes alleen in de zijkanten, nooit achter tekst */
+body.page::before { content: ""; position: absolute; z-index: -1; inset: var(--bar) 0 auto; height: 900px; background: url("./spatjes.svg") center top / 1600px auto no-repeat;
+  -webkit-mask: linear-gradient(90deg, #000 calc(50% - 38rem), transparent calc(50% - 34rem), transparent calc(50% + 34rem), #000 calc(50% + 38rem)); mask: linear-gradient(90deg, #000 calc(50% - 38rem), transparent calc(50% - 34rem), transparent calc(50% + 34rem), #000 calc(50% + 38rem)); }
 .pp { padding-top: calc(var(--bar) + 12px); }
 .back { display: inline-block; font-weight: 800; padding: 10px 0; text-underline-offset: 4px; }
 .back::before { content: "\2190\00a0"; }
@@ -238,3 +241,52 @@ dialog.cart::backdrop { background: rgba(23, 54, 43, 0.45); }
 .cart-foot .btn-big { max-width: none; }
 .cart-soon { margin: 0; font: 600 14px/1.4 var(--sans); color: var(--soft); }
 .cart [hidden] { display: none !important; }
+
+/* Koopstrook: links de productpagina, rechts meteen in de winkelwagen */
+.bb-link { display: flex; align-items: center; gap: 12px; min-width: 0; margin-right: auto; color: inherit; text-decoration: none; }
+.bb-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Labels in gewone letters */
+.products .kind, .pp-info .kind { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.foot h2 { text-transform: none; letter-spacing: 0; font-size: 17px; color: #fff; }
+.foot { background: #086740; }
+.foot .hand { color: #ffe894; }
+.foot-legal span { color: #e6f7ec; }
+
+/* Een tekening op de plek van een foto die nog komt: eerlijk erbij gezet */
+.products .card .draw { position: relative; aspect-ratio: 4 / 5; border-radius: 8px; background: #fff3c9; margin-bottom: 8px; display: grid; place-items: center; }
+.products .card .draw img { width: 78%; aspect-ratio: auto; height: auto; object-fit: contain; background: none; margin: 0 0 12%; }
+.products .card .draw span { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 700 13px/1.2 var(--sans); color: var(--ink); }
+.bijschrift { margin: 28px auto 0; max-width: 20rem; text-align: center; font: 600 15px/1.45 var(--sans); color: var(--soft); }
+
+/* Het stofje heeft een lichte waas om zich heen; zo valt die weg op een gekleurd vlak */
+.pic-helma .dust { mix-blend-mode: multiply; }
+/* Het monster loopt naast de kaft in plaats van over Siem heen */
+.pic .pop { right: auto; left: -24%; bottom: -12%; width: 46%; }
+@media (max-width: 819px) { .pic .pop { left: -13%; bottom: -3%; width: 40%; } }
+
+/* Productpagina: drie kaartjes vullen de rij */
+@media (min-width: 720px) { .pp .products { grid-template-columns: repeat(3, minmax(0, 17rem)); } }
+
+/* Formulier om een aankoop te herroepen */
+.form { background: var(--paper); border: var(--edge); border-radius: 12px; box-shadow: var(--drop); padding: 8px 24px 20px; margin: 24px 0 32px; max-width: 36rem; }
+.form > label, .form legend, #h-deel label { display: block; font: 800 17px/1.3 var(--sans); margin: 16px 0 6px; padding: 0; }
+.form small { font-weight: 600; color: var(--soft); font-size: 15px; }
+.form input:not([type="radio"]), .form textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); font: 600 17px/1.4 var(--sans); }
+.form fieldset { border: 0; margin: 20px 0 0; padding: 0; min-width: 0; }
+.form .check input { accent-color: var(--accent); }
+.form .btn-big { margin: 20px 0 12px; }
+.info .form p { font-size: 15px; margin: 0; }
+.info .form .form-done { font-weight: 800; color: var(--green); margin-top: 8px; }
+
+/* Het cadeaupakket: boek en eikeltje dicht bij elkaar */
+@media (min-width: 720px) {
+  .products .card.big .duo { width: 46%; }
+  .products .card.big .duo img:first-child { left: 10%; top: 7%; width: 74%; }
+  .products .card.big .duo img:last-child { right: 2%; bottom: 5%; width: 62%; }
+  .products .card.big .txt { min-width: 0; }
+  .products .card.big strong { font-size: 21px; }
+}
+
+.lost .row { justify-content: center; }
+.info .specs + .row { margin-top: 28px; }

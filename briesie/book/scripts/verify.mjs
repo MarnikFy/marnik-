@@ -24,16 +24,21 @@ const profiles = {
   desktop: { viewport: { width: 1440, height: 900 } },
   telefoon: { ...devices['iPhone 13'] },
 };
+// Zonder argument alles; met desktop, telefoon of overig alleen dat deel (handig om ze tegelijk te draaien).
+const deel = process.argv[2];
+const mee = Object.entries(profiles).filter(([n]) => !deel || deel === n);
+const overig = !deel || deel === 'overig';
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const st = (page) => page.evaluate(() => window.__briesie.book.state());
 const until = (page, fn, arg) => page.waitForFunction(fn, arg, { timeout: 30000 });
 const ready = (page) => until(page, () => window.__briesie?.ready);
 const at = (page, spread, side) =>
-  until(page, ([s, d]) => { const x = window.__briesie.book.state(); return x.mode === 'open' && x.spread === s && (d == null || x.side === d); }, [spread, side ?? null]);
+  until(page, ([s, d]) => { const x = window.__briesie?.book.state(); return x && x.mode === 'open' && x.spread === s && (d == null || x.side === d); }, [spread, side ?? null]);
 
-for (const [name, prof] of Object.entries(profiles)) {
+for (const [name, prof] of mee) {
   const mobile = name === 'telefoon';
   const ctx = await browser.newContext(prof);
+  await ctx.addInitScript(() => { window.__direct = true; }); // het 3D boek meteen laden, zoals op een toestel met grafische kaart
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -163,8 +168,9 @@ for (const [name, prof] of Object.entries(profiles)) {
 }
 
 // De koop-route: product, winkelwagen, cadeau, kaartje, naar de kassa
-for (const [name, prof] of Object.entries(profiles)) {
+for (const [name, prof] of mee) {
   const ctx = await browser.newContext(prof);
+  await ctx.addInitScript(() => { window.__direct = true; }); // het 3D boek meteen laden, zoals op een toestel met grafische kaart
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -210,7 +216,7 @@ for (const [name, prof] of Object.entries(profiles)) {
 }
 
 // De link naar de kassa van Shopify, met voorbeeldgegevens
-{
+if (overig) {
   const { shop, canCheckout, checkoutUrl } = await import('../src/shop.js');
   const was = JSON.stringify(shop);
   check('kassa', 'zonder gegevens kan afrekenen niet', !canCheckout(['boek']));
@@ -224,7 +230,7 @@ for (const [name, prof] of Object.entries(profiles)) {
 }
 
 // Statische controles op de gebouwde pagina's
-{
+if (overig) {
   const { products } = await import('../src/content.js');
   const files = fs.readdirSync('dist').filter((f) => f.endsWith('.html') && !f.startsWith('artifact'));
   const html = Object.fromEntries(files.map((f) => [f, fs.readFileSync(`dist/${f}`, 'utf8')]));
@@ -256,8 +262,9 @@ for (const [name, prof] of Object.entries(profiles)) {
 }
 
 // Beweging verminderen
-{
+if (overig) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  await ctx.addInitScript(() => { window.__direct = true; }); // het 3D boek meteen laden, zoals op een toestel met grafische kaart
   const page = await ctx.newPage();
   await page.goto(base, { waitUntil: 'load' });
   await ready(page);
@@ -267,9 +274,43 @@ for (const [name, prof] of Object.entries(profiles)) {
   await ctx.close();
 }
 
-// Zonder WebGL
-{
+// Traag toestel: eerst alleen het stilstaande beeld, het 3D boek pas bij een tik
+if (overig) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  for (const [hoe, doe] of [['een tik', (p) => p.click('#stage', { position: { x: 640, y: 300 } })], ['het toetsenbord', async (p) => { await p.focus('#open'); await p.keyboard.press('Enter'); }], ['de link Blader erin', (p) => p.click('a[href="#inhoud"].btn')]]) {
+    const page = await ctx.newPage();
+    await page.goto(base, { waitUntil: 'load' });
+    await page.waitForTimeout(600);
+    const eerst = await page.evaluate(() => !window.__briesie && document.getElementById('poster').naturalWidth > 0);
+    await doe(page);
+    const open = await at(page, 0).then(() => true, () => false);
+    check('traag toestel', `stilstaand beeld eerst, boek gaat open met ${hoe}`, eerst && open);
+    await page.close();
+  }
+  await ctx.close();
+}
+
+// Herroepen: het formulier maakt een complete mail
+if (overig) {
+  const page = await browser.newPage();
+  await page.goto(base + 'herroepen.html', { waitUntil: 'load' });
+  await page.click('#herroep [type=submit]');
+  const leeg = await page.evaluate(() => document.getElementById('h-klaar').textContent === '' && !document.getElementById('herroep').checkValidity());
+  check('herroepen', 'leeg formulier wordt niet verstuurd', leeg);
+  await page.fill('#h-naam', 'Test'); await page.fill('#h-mail', 'test@example.com'); await page.fill('#h-nr', '1001');
+  await page.check('input[value=deel]'); await page.fill('#h-welk', 'het wensbuisje');
+  const mail = page.waitForEvent('request', { predicate: (r) => r.url().startsWith('mailto:'), timeout: 3000 }).then((r) => r.url(), () => '');
+  await page.click('#herroep [type=submit]');
+  const url = decodeURIComponent(await mail);
+  const klaar = await page.textContent('#h-klaar');
+  check('herroepen', 'ingevuld formulier zet de mail klaar', /mail staat klaar/.test(klaar) && (!url || (/1001/.test(url) && /het wensbuisje/.test(url))), url ? 'inhoud van de mail gecontroleerd' : 'alleen de melding gecontroleerd');
+  await page.close();
+}
+
+// Zonder WebGL
+if (overig) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await ctx.addInitScript(() => { window.__direct = true; }); // het 3D boek meteen laden, zoals op een toestel met grafische kaart
   await ctx.addInitScript(() => {
     const orig = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : orig.call(this, t, ...a); };

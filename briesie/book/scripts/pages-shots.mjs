@@ -6,11 +6,12 @@ const require = createRequire(process.env.PW_ROOT || '/opt/node22/lib/node_modul
 const { chromium, devices } = require('playwright');
 const base = process.env.BASE || 'http://localhost:4173/';
 const only = process.argv.slice(2);
-const pages = ['', 'boek.html', 'cadeaupakket.html', 'wensbuisje.html', 'eikeltje.html', 'verzending.html', 'retour.html', 'contact.html', 'voorwaarden.html', 'privacy.html', '404.html'];
+const pages = ['', 'boek.html', 'cadeaupakket.html', 'wensbuisje.html', 'eikeltje.html', 'verzending.html', 'retour.html', 'herroepen.html', 'contact.html', 'voorwaarden.html', 'privacy.html', '404.html'];
 fs.mkdirSync('shots', { recursive: true });
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const [name, prof] of Object.entries({ desktop: { viewport: { width: 1280, height: 800 } }, mobile: { ...devices['iPhone 13'], deviceScaleFactor: 1 } })) {
   const ctx = await browser.newContext(prof);
+  await ctx.addInitScript(() => { window.__direct = true; }); // het 3D boek meteen laden, zoals op een toestel met grafische kaart
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
