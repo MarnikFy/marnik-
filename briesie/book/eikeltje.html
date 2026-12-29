@@ -52,17 +52,26 @@
             <h1>Gevilt eikeltje</h1>
             <p class="lead-s">Met de hand gevilt. Geen twee zijn precies hetzelfde.</p>
             <p class="price">{{prijs_eikeltje}}</p>
-            <p class="ship" data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</p>
+            <fieldset class="keuze">
+              <legend>Wat wil je bestellen?</legend>
+              <label><input type="radio" name="keuze" value="eikeltje" checked /><span>Alleen het eikeltje</span><b>{{prijs_eikeltje}}</b></label>
+              <label><input type="radio" name="keuze" value="cadeaupakket" /><span>Cadeaupakket</span><b>{{prijs_cadeaupakket}}</b><small>Het eikeltje met het boek waar hij in voorkomt. Los kost dit samen {{los_samen}}.</small></label>
+            </fieldset>
             <button class="btn btn-solid btn-big" type="button" data-add="eikeltje">In winkelwagen</button>
-            <p class="when">We versturen je bestelling zo snel mogelijk.</p>
+            <ul class="zeker">
+              <li data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</li>
+              <li>Gratis inpakken als cadeau, met een kaartje erbij</li>
+              <li>14 dagen bedenktijd</li>
+            </ul>
             <ul class="facts">
               <li>Met de hand gevilt van zachte wol</li>
               <li>Eikeltje Siem uit het boek, om vast te houden</li>
-              <li>Samen met het boek in het cadeaupakket</li>
             </ul>
           </div>
         </div>
       </div>
+
+      <!--@vragenkort-->
 
       <section class="sec shop" aria-labelledby="bij-kop">
         <div class="wrap">

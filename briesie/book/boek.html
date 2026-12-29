@@ -51,14 +51,21 @@
             <p class="kind">Het boek</p>
             <h1>Eikeltje Siem <span>en het betoverende stofje</span></h1>
             <p class="by">Helma Buijs</p>
-            <p class="hand">Zo klein, maar toch zo groot.</p>
+            <p class="lead-s">Over een bang eikeltje dat veel dapperder blijkt dan hij dacht. Om samen te lezen, of om te geven.</p>
 
             <p class="price">{{prijs_boek}}</p>
-            <p class="ship" data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</p>
-
+            <fieldset class="keuze">
+              <legend>Wat wil je bestellen?</legend>
+              <label><input type="radio" name="keuze" value="boek" checked /><span>Alleen het boek</span><b>{{prijs_boek}}</b></label>
+              <label><input type="radio" name="keuze" value="cadeaupakket" /><span>Cadeaupakket</span><b>{{prijs_cadeaupakket}}</b><small>Het boek met een handgemaakt gevilt eikeltje. Los kost dit samen {{los_samen}}.</small></label>
+            </fieldset>
             <button class="btn btn-solid btn-big" type="button" data-add="boek">In winkelwagen</button>
-            <p class="when">We versturen je bestelling zo snel mogelijk.</p>
-            <a class="btn" href="./index.html#inhoud">Blader erin</a>
+            <ul class="zeker">
+              <li data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</li>
+              <li>Gratis inpakken als cadeau, met een kaartje erbij</li>
+              <li>14 dagen bedenktijd</li>
+            </ul>
+            <a class="btn btn-blader" href="./index.html#inhoud">Lees alvast een stukje in het boek</a>
 
             <ul class="facts">
               <li>Voor kinderen van 6 tot 9 jaar</li>
@@ -71,15 +78,26 @@
 
       <section class="sec sec-book" aria-labelledby="over-kop">
         <div class="wrap narrow">
-          <h2 id="over-kop">Waar het over gaat</h2>
-          <p class="lead">Eikeltje is niet zo dapper; hij is bang om opgegeten te worden. Hij ontmoet Kiki de kraai en Pippa het roodborstje.</p>
-          <p>Samen beleven ze grootse avonturen, en Eikeltje ontdekt dat hij veel dapperder is dan hij altijd dacht.</p>
+          <h2 id="over-kop">Ken jij ook zo'n Siem?</h2>
+          <p class="lead">Een kind dat eerst even achter je been gaat staan. Dat wel mee wil doen, maar het nog niet zo goed durft.</p>
+          <p>Eikeltje is ook niet zo dapper; hij is bang om opgegeten te worden. Dan ontmoet hij Kiki de kraai en Pippa het roodborstje. Samen beleven ze grootse avonturen, en Eikeltje ontdekt dat hij veel dapperder is dan hij altijd dacht.</p>
 
-          <h2>Een eikeltje dat tot leven komt</h2>
+          <!--@waarom-->
+
+          <h2>Zo begint het</h2>
           <p>Gekleurde stofjes dwarrelen door de lucht en raken een eikeltje hoog in de boom. Pats!</p>
           <p>Heel voorzichtig, maar dan ineens... PLOP! Twee bruine armpjes en... PLOP! Twee kleine beentjes met rode schoentjes, die zomaar kunnen bewegen!</p>
           <p>En daar is ook een vrolijk klein hoofdje. Eikeltje doet zijn oogjes open en ziet allemaal bewegende blaadjes om zich heen.</p>
           <p class="hand big">Hij leeft!</p>
+          <p class="row"><a class="btn btn-solid" href="#kopen">Bestel het boek</a></p>
+
+          <div class="van-helma">
+            <img src="/echt/siem.webp" alt="" loading="lazy" width="553" height="560" />
+            <div>
+              <p>Mijn naam is Helma Buijs. Ik ben het gezicht achter Briesie. Een plek waar creativiteit, kleur en klein handgemaakte details samenkomen.</p>
+              <p><a href="./index.html#helma">Lees waar het begon</a></p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -97,6 +115,8 @@
         </div>
         <button class="verstopt" type="button" data-siem="boek" aria-label="Eikeltje Siem heeft zich hier verstopt. Gevonden!" hidden><img src="/echt/siem.webp" alt="" width="553" height="560" /></button>
       </section>
+
+      <!--@vragenkort-->
 
       <section class="sec shop" aria-labelledby="bij-kop">
         <div class="wrap">

@@ -24,7 +24,8 @@ De stappen komen uit `PROMPT-AFMAKEN.md`.
 | 4 | Vindbaarheid: titels, productgegevens, sitemap | Klaar; sitemap gaat uit van briesie.nl |
 | 5 | Afwerking en controles | Klaar, behalve de test op echte telefoons en met vijf moeders |
 | 6 | Klaar voor publicatie: bedrijfsgegevens op één plek, herroepingsformulier, controle vooraf, zip voor de hosting | Gebouwd; wacht op de gegevens, zie `PUBLICEREN.md` |
-| 7 | Leuk voor kinderen: het stofje waait mee, Siem zoeken, kleurplaten | Gebouwd en getest. De koopweg is niet veranderd |
+| 7 | Leuk voor kinderen: het stofje waait mee en Siem zoeken | Gebouwd en getest. De kleurplaten zijn er op verzoek weer uit |
+| 8 | Productpagina's en winkelwagen gericht op verkoop | Gebouwd en getest |
 
 Keuze die afwijkt van het oude plan: geen volledig Shopify-thema. De site blijft zoals hij is en Shopify doet alleen de kassa. Dit wacht nog op akkoord.
 

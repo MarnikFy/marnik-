@@ -42,17 +42,20 @@
         <a class="back" href="./index.html#winkel">Terug naar de winkel</a>
         <div class="pp-grid">
           <div class="pp-media pp-photo">
-            <img class="frame" src="/echt/wensbuisje-1.webp" alt="Drie wensbuisjes met gevilte figuurtjes" />
-            <ul class="thumbs"><li><img src="/echt/wensbuisje-2.webp" alt="Wensbuisje met gevilt figuurtje, foto 2" loading="lazy" /></li><li><img src="/echt/wensbuisje-3.webp" alt="Wensbuisje met gevilt figuurtje, foto 3" loading="lazy" /></li><li><img src="/echt/wensbuisje-4.webp" alt="Wensbuisje met gevilt figuurtje, foto 4" loading="lazy" /></li></ul>
+            <img class="frame" id="foto" src="/echt/wensbuisje-1.webp" alt="Drie wensbuisjes met gevilte figuurtjes" />
+            <ul class="thumbs"><li><button type="button" data-foto="./echt/wensbuisje-1.webp" aria-pressed="true" aria-label="Toon foto 1"><img src="/echt/wensbuisje-1-klein.webp" alt="" loading="lazy" /></button></li><li><button type="button" data-foto="./echt/wensbuisje-2.webp" aria-pressed="false" aria-label="Toon foto 2"><img src="/echt/wensbuisje-2-klein.webp" alt="" loading="lazy" /></button></li><li><button type="button" data-foto="./echt/wensbuisje-3.webp" aria-pressed="false" aria-label="Toon foto 3"><img src="/echt/wensbuisje-3-klein.webp" alt="" loading="lazy" /></button></li><li><button type="button" data-foto="./echt/wensbuisje-4.webp" aria-pressed="false" aria-label="Toon foto 4"><img src="/echt/wensbuisje-4-klein.webp" alt="" loading="lazy" /></button></li></ul>
           </div>
           <div class="pp-info" id="kopen">
             <p class="kind">Handgemaakt</p>
             <h1>Wensbuisje <span>met gevilt figuurtje</span></h1>
             <p class="lead-s">Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje. Een lief klein cadeau.</p>
             <p class="price">{{prijs_wensbuisje}}</p>
-            <p class="ship" data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</p>
             <button class="btn btn-solid btn-big" type="button" data-add="wensbuisje">In winkelwagen</button>
-            <p class="when">We versturen je bestelling zo snel mogelijk.</p>
+            <ul class="zeker">
+              <li data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</li>
+              <li>Gratis inpakken als cadeau, met een kaartje erbij</li>
+              <li>14 dagen bedenktijd</li>
+            </ul>
             <ul class="facts">
               <li>Met de hand gevilt van zachte wol</li>
               <li>Glazen buisje op een houten voet, met lampjes</li>
@@ -61,6 +64,8 @@
           </div>
         </div>
       </div>
+
+      <!--@vragenkort-->
 
       <section class="sec shop heeft-siem" aria-labelledby="bij-kop">
         <div class="wrap">

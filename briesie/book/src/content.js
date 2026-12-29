@@ -120,7 +120,7 @@ export const storyOfSpread = (s) => (s >= 1 && s <= stories.length ? s - 1 : -1)
 // productpagina's; scripts/verify.mjs controleert dat ze gelijk zijn.
 export const products = [
   { id: 'cadeaupakket', name: 'Cadeaupakket: boek en gevilt eikeltje', short: 'Cadeaupakket', tag: 'Samen', price: 17.95, duo: ['./echt/kaft-klein.webp', './echt/siem.webp'], big: true, url: './cadeaupakket.html', text: 'Het boek samen met een handgemaakt gevilt eikeltje.' },
-  { id: 'boek', name: 'Eikeltje Siem en het betoverende stofje', short: 'Het boek', tag: 'Het boek', price: 14.95, img: './echt/kaft-klein.webp', alt: 'De kaft van het boek', url: './boek.html', text: 'Het kinderboek van Helma Buijs. Gebonden, 91 bladzijden.', eigen: true },
+  { id: 'boek', name: 'Eikeltje Siem en het betoverende stofje', short: 'Het boek', tag: 'Het boek', price: 14.95, img: './echt/kaft-klein.webp', alt: 'De kaft van het boek', url: './boek.html', text: 'Over een bang eikeltje dat veel dapperder blijkt dan hij dacht.', eigen: true },
   { id: 'wensbuisje', name: 'Wensbuisje met gevilt figuurtje', short: 'Wensbuisje', tag: 'Handgemaakt', price: 6.95, img: './echt/wensbuisje-1-klein.webp', alt: 'Drie wensbuisjes met gevilte figuurtjes', url: './wensbuisje.html', text: 'Glazen buisje met houten voet, lampjes en een met de hand gevilt figuurtje.' },
   { id: 'eikeltje', name: 'Gevilt eikeltje', short: 'Gevilt eikeltje', tag: 'Handgemaakt', price: 3.95, img: './echt/siem.webp', alt: 'Tekening van Eikeltje Siem', tekening: true, url: './eikeltje.html', text: 'Met de hand gevilt. Geen twee zijn precies hetzelfde.', eigen: true },
 ];

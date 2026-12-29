@@ -1,10 +1,11 @@
 // Siem is bang om opgegeten te worden, dus hij verstopt zich. Vijf plekken op de site;
-// wie ze alle vijf vindt, krijgt een extra kleurplaat. Alleen in de browser bewaard.
+// wie ze alle vijf vindt, leest hoe Siem tot leven kwam. Alleen in de browser bewaard.
 import { plofOp, rustig } from './stofje.js';
 
 const KEY = 'briesie-siem';
+const VERHAAL = './index.html#een-eikeltje-dat-tot-leven-komt';
 export const plekken = [
-  ['verhaal', 'Boven het verhaal van Helma', './index.html#het-boek'],
+  ['verhaal', 'Onder de redenen om het boek te kiezen', './index.html#het-boek'],
   ['vragen', 'Onder de veelgestelde vragen', './index.html#vragen'],
   ['boek', 'Bij het boek in de winkel', './boek.html'],
   ['buisje', 'Bij het wensbuisje', './wensbuisje.html'],
@@ -31,14 +32,11 @@ function meld(html) {
 }
 
 function toon() {
-  const n = gevonden.length;
   for (const el of document.querySelectorAll('[data-zoek]')) {
-    el.innerHTML = `<p class="zoek-stand"><strong>${n} van 5</strong> gevonden</p>
-      <ul class="zoek-lijst">${plekken.map(([id, tip, url]) => { const ja = gevonden.includes(id); return `<li class="${ja ? 'ja' : ''}"><img src="./echt/siem.webp" alt="" width="553" height="560" loading="lazy" />${ja ? `<span>${tip}<b> gevonden</b></span>` : `<a href="${url}">${tip}</a>`}</li>`; }).join('')}</ul>
-      ${alles() ? '<div class="row"><a class="btn btn-solid" href="./kleuren.html#samen">Naar je extra kleurplaat</a><button class="btn" type="button" data-opnieuw>Opnieuw zoeken</button></div>' : ''}`;
+    el.innerHTML = `<ul class="zoek-lijst">${plekken.map(([id, tip, url]) => { const ja = gevonden.includes(id); return `<li class="${ja ? 'ja' : ''}"><img src="./echt/siem.webp" alt="" width="553" height="560" loading="lazy" />${ja ? '<span>Gevonden</span>' : `<a href="${url}">${tip}</a>`}</li>`; }).join('')}</ul>
+      ${alles() ? `<div class="row"><a class="btn btn-solid" href="${VERHAAL}">Lees hoe Siem tot leven kwam</a><button class="btn" type="button" data-opnieuw>Opnieuw zoeken</button></div>` : ''}`;
   }
   for (const b of document.querySelectorAll('.verstopt')) b.hidden = gevonden.includes(b.dataset.siem);
-  document.dispatchEvent(new CustomEvent('siem', { detail: n }));
 }
 
 function vind(b) {
@@ -48,7 +46,7 @@ function vind(b) {
   bewaar();
   const over = 5 - gevonden.length;
   const klaar = () => { delete b.dataset.weg; toon(); };
-  meld(over ? `<p><strong>Gevonden!</strong> Nog ${over} te gaan.</p><a href="./index.html#kinderen">Waar zit hij nog?</a>` : '<p><strong>Je hebt Siem vijf keer gevonden!</strong> Je krijgt een extra kleurplaat.</p><a class="btn btn-solid" href="./kleuren.html#samen">Bekijk hem</a>');
+  meld(over ? `<p><strong>Gevonden!</strong> Nog ${over} te gaan.</p><a href="./index.html#siem-zoeken">Waar zit hij nog?</a>` : `<p><strong>Je hebt Siem vijf keer gevonden!</strong></p><a class="btn btn-solid" href="${VERHAAL}">Lees hoe hij tot leven kwam</a>`);
   if (rustig) return klaar();
   plofOp(b, 40);
   b.classList.add('eruit');

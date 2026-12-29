@@ -131,3 +131,12 @@ Bedrijfsgegevens vul je één keer in, in `book/src/bedrijf.js`. Wat leeg is, st
 * Google Drive, Notion, Canva en Gmail: niets over Briesie of Eikeltje Siem. Ik zocht eerst op "Briesje", met een j. Dat was fout gespeld.
 * De mails van Helma met bijlagen zijn boekverslagen voor school en horen hier niet bij.
 * Mappen op je eigen computer zijn niet gekoppeld aan deze sessie.
+
+## Wat wij zelf schreven om het boek te verkopen
+
+Dit zijn geen teksten van Helma. Laat haar ze lezen voordat de winkel opengaat.
+
+* "Ken jij ook zo'n Siem?" met de zinnen over een kind dat eerst even achter je been gaat staan.
+* De vijf redenen onder "Waarom je het in huis wilt hebben" (`book/src/partials/waarom.html`). Ze steunen op de feiten hierboven: 91 bladzijden, 6 tot 9 jaar, een bang eikeltje dat dapperder blijkt, gratis inpakken met een kaartje, en het gevilte eikeltje in het cadeaupakket.
+* Niet bevestigd: dat een bestelling naar een ander adres mag. Dat stond al bij de veelgestelde vragen.
+* De tekening van het groene monster is aangepast: de hak van zijn voorste voet had twee bobbels die op tenen leken. Dat gebeurt in `book/scripts/monster.mjs`.

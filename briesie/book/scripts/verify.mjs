@@ -192,6 +192,7 @@ for (const [name, prof] of mee) {
     check(w, 'twee stuks: subtotaal klopt en verzending is gratis', c2.sub.includes('35,90') && c2.ship === 'gratis' && c2.total.includes('35,90'), `${c2.sub} / ${c2.ship}`);
     await page.click('.cart [data-qty="cadeaupakket"][data-d="-1"]');
     await page.check('#ww-wrap');
+    await page.check('#ww-kaart');
     await page.fill('#ww-card', 'Voor Siem & co');
     const c3 = await page.evaluate(() => ({ pay: !document.getElementById('ww-pay').hidden, mail: document.getElementById('ww-mail').hidden ? '' : decodeURIComponent(document.getElementById('ww-mail').href) }));
     check(w, 'zonder Shopify-gegevens: geen kapotte afrekenknop, wel bestellen per mail', !c3.pay && /Inpakken als cadeau: ja/.test(c3.mail) && /Voor Siem & co/.test(c3.mail) && /Totaal: €\s20,90/.test(c3.mail));

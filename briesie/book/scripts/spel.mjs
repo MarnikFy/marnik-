@@ -1,4 +1,4 @@
-// Controleert het stofje, het zoeken en de kleurplaten, en maakt er beelden van.
+// Controleert het stofje, het zoeken, de productpagina's en de winkelwagen, en maakt er beelden van.
 import { createRequire } from 'module';
 const { chromium } = createRequire(process.env.PW_ROOT || '/opt/node22/lib/node_modules/')('playwright');
 const base = process.env.BASE || 'http://localhost:4173/';
@@ -9,7 +9,7 @@ async function ronde(naam, opt) {
   const ctx = await b.newContext(opt); const p = await ctx.newPage(); const fout = [];
   p.on('pageerror', (e) => fout.push(e.message)); p.on('console', (m) => m.type() === 'error' && fout.push(m.text()));
   const rust = opt.reducedMotion === 'reduce';
-  await ctx.addInitScript(() => { window.__direct = true; window.print = () => { window.__print = document.querySelector('.printvel')?.naturalWidth; dispatchEvent(new Event('afterprint')); }; });
+  await ctx.addInitScript(() => { window.__direct = true; });
   await p.goto(base); await p.waitForFunction(() => window.__briesie?.ready, null, { timeout: 25000 });
   if (!rust) {
     await p.waitForTimeout(2600);
@@ -22,26 +22,6 @@ async function ronde(naam, opt) {
     await p.waitForFunction(() => !document.querySelector('.stofje-laag'), null, { timeout: 15000 });
     check(naam, 'het stofje ruimt zichzelf op', true);
   } else check(naam, 'geen stofje bij beweging verminderen', (await p.locator('.stofje-laag').count()) === 0);
-  // Kleuren
-  await p.locator('#kinderen').scrollIntoViewIfNeeded();
-  await p.waitForFunction(() => document.querySelector('[data-kleurplaat]').dataset.klaar === 'siem', null, { timeout: 15000 });
-  const doek = p.locator('.kp-vel canvas'); await doek.scrollIntoViewIfNeeded();
-  const bx = await doek.boundingBox();
-  const px = (x, y) => p.evaluate(([x, y]) => [...document.querySelector('.kp-vel canvas').getContext('2d').getImageData(x, y, 1, 1).data.slice(0, 3)], [x, y]);
-  const tik = async (kleur, x, y) => { await p.click(`.kp-potloden [aria-label="${kleur}"]`); await doek.click({ position: { x: (x / 1000) * bx.width, y: (y / 1000) * bx.height } }); await p.waitForTimeout(700); };
-  await tik('lichtgroen', 400, 590); await tik('bruin', 420, 340); await tik('rood', 130, 830); await tik('rood', 640, 880); await tik('groen', 790, 300); await tik('lichtblauw', 850, 80);
-  const g = await px(400, 590), r = await px(130, 830);
-  check(naam, 'tikken kleurt het vlak', g[1] > g[0] && g[1] > g[2] + 40 && r[0] > r[1] + 80, `${g} ${r}`);
-  check(naam, 'kleur lekt niet naar buiten', (await px(850, 80))[2] > (await px(850, 80))[0] && (await px(400, 590))[2] < 150);
-  await doek.scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
-  await p.locator('#kinderen').screenshot({ path: `shots/spel-${naam}-kleur.png` });
-  await p.click('[data-doe="terug"]'); await p.waitForTimeout(200);
-  const w = await px(850, 80); check(naam, 'stap terug werkt', w[0] > 250 && w[1] > 250, `${w}`);
-  await p.click('[data-doe="print"]'); await p.waitForFunction(() => window.__print, null, { timeout: 8000 }); check(naam, 'printen krijgt een beeld', (await p.evaluate(() => window.__print)) === 1000);
-  if (!opt.hasTouch) { const [d] = await Promise.all([p.waitForEvent('download'), p.click('[data-doe="bewaar"]')]); check(naam, 'bewaren geeft een bestand', d.suggestedFilename() === 'kleurplaat-siem.png'); await d.saveAs('shots/spel-bewaard.png'); }
-  await doek.focus(); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Enter'); check(naam, 'kleuren met het toetsenbord', /Vlak 2 is/.test(await p.textContent('.kp-tekst')), await p.textContent('.kp-tekst'));
-  await p.click('[data-plaat="samen"]'); check(naam, 'extra plaat zit nog op slot', /vijf keer/.test(await p.textContent('.kp-tekst')));
-  await p.reload(); await p.locator('#kinderen').scrollIntoViewIfNeeded(); await p.waitForFunction(() => document.querySelector('[data-kleurplaat]').dataset.klaar === 'siem'); check(naam, 'kleuren blijven bewaard', (await px(130, 830))[0] > (await px(130, 830))[1] + 80);
   // Zoeken
   let n = 0;
   for (const [pag, id] of [['', 'verhaal'], ['', 'vragen'], ['boek.html', 'boek'], ['wensbuisje.html', 'buisje'], ['cadeaupakket.html', 'pakket']]) {
@@ -53,11 +33,34 @@ async function ronde(naam, opt) {
     await p.waitForTimeout(rust ? 100 : 1100);
     check(naam, `Siem gevonden: ${id}`, await s.isHidden() && (await p.evaluate(() => JSON.parse(localStorage.getItem('briesie-siem')).length)) === n);
   }
-  await p.click('.melding a'); await p.waitForURL(/kleuren/); await p.waitForFunction(() => document.querySelector('[data-kleurplaat]')?.dataset.klaar === 'samen', null, { timeout: 15000 });
-  check(naam, 'extra kleurplaat gaat open', true);
-  check(naam, 'niets schuift opzij', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await p.screenshot({ path: `shots/spel-${naam}-samen.png`, fullPage: true });
-  await p.click('[data-opnieuw]'); check(naam, 'opnieuw zoeken', /0 van 5/.test(await p.textContent('[data-zoek]')));
+  await p.click('.melding a'); await p.waitForURL(/een-eikeltje-dat-tot-leven-komt/); await p.waitForFunction(() => window.__briesie?.ready, null, { timeout: 25000 }); await p.waitForTimeout(rust ? 800 : 3500);
+  await p.screenshot({ path: `shots/spel-${naam}-beloning.png` });
+  check(naam, 'beloning opent het verhaal', await p.evaluate(() => window.__briesie.book.state().mode !== 'closed' || !!document.querySelector('.reader:not([hidden])')));
+  await p.locator('#siem-zoeken').scrollIntoViewIfNeeded(); await p.click('[data-opnieuw]'); check(naam, 'opnieuw zoeken', (await p.locator('.zoek-lijst .ja').count()) === 0);
+  // Productpagina en winkelwagen
+  const tel = !!opt.hasTouch, tekst = (s) => p.textContent(s), kar = () => p.evaluate(() => JSON.stringify(window.__cart.cart.items));
+  await p.goto(base + 'boek.html');
+  await p.check('.keuze [value="cadeaupakket"]'); check(naam, 'keuze past de prijs aan', /17,95/.test(await tekst('.pp-info .price')));
+  await p.check('.keuze [value="boek"]');
+  if (tel) check(naam, 'bestelknop staat meteen in beeld', await p.evaluate(() => { const r = document.querySelector('.pp-info .btn-big').getBoundingClientRect(); return r.bottom <= innerHeight; }));
+  await p.locator('#bij-kop').scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
+  check(naam, tel ? 'koopbalk in beeld na scrollen' : 'geen koopbalk op groot scherm', (await p.locator('.koopbalk').isVisible()) === tel);
+  await p.screenshot({ path: `shots/koop-${naam}-balk.png` });
+  if (tel) await p.click('.koopbalk .btn'); else await p.click('.pp-info .btn-big');
+  check(naam, 'boek ligt in de winkelwagen', (await kar()) === '[["boek",1]]', await kar());
+  check(naam, 'voorstel: eikeltje erbij voor € 3,00', /3,00/.test(await tekst('.cart-tip')), await tekst('.cart-tip'));
+  await p.waitForTimeout(400); await p.screenshot({ path: `shots/koop-${naam}-kar.png` });
+  await p.click('[data-voorstel]'); check(naam, 'voorstel maakt er een cadeaupakket van', (await kar()) === '[["cadeaupakket",1]]' && /17,95/.test(await tekst('#ww-sub')), await kar());
+  await p.click('[data-voorstel]'); check(naam, 'daarna een wensbuisje', /wensbuisje/.test(await kar()), await kar());
+  await p.click('[data-weg="cadeaupakket"]'); check(naam, 'verwijderen werkt', (await kar()) === '[["wensbuisje",1]]', await kar());
+  await p.evaluate(() => { window.__cart.add('boek'); window.__cart.add('eikeltje'); }); await p.click('[data-voorstel]');
+  check(naam, 'boek en eikeltje los wordt voordeliger pakket', !/"boek"|"eikeltje"/.test(await kar()) && /cadeaupakket/.test(await kar()), await kar());
+  await p.check('#ww-kaart'); await p.fill('#ww-card', 'Voor Noor'); check(naam, 'kaartje staat in de mail', /Voor%20Noor/.test(await p.getAttribute('#ww-mail', 'href')));
+  await p.locator('#ww-card').scrollIntoViewIfNeeded(); await p.screenshot({ path: `shots/koop-${naam}-vol.png` });
+  await p.uncheck('#ww-kaart'); check(naam, 'kaartje uit, dan ook niet in de mail', !/Voor%20Noor/.test(await p.getAttribute('#ww-mail', 'href')));
+  await p.click('#ww-kopie'); await p.waitForTimeout(200); check(naam, 'kopieerknop geeft antwoord', /mail aan|Mail je/.test(await tekst('#ww-kopie')), await tekst('#ww-kopie'));
+  await p.goto(base + 'wensbuisje.html'); await p.click('[data-foto*="-3"]'); await p.waitForTimeout(200); check(naam, 'andere foto kiezen', await p.evaluate(() => { const f = document.getElementById('foto'); return /-3\.webp/.test(f.src) && f.naturalWidth > 0; }));
+  for (const pg of ['boek', 'wensbuisje', 'cadeaupakket', 'eikeltje', 'index']) { await p.goto(base + pg + '.html'); check(naam, `${pg}: niets schuift opzij`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
   check(naam, 'geen fouten in de console', !fout.length, fout.join(' / '));
   await ctx.close();
 }

@@ -17,7 +17,6 @@
     "klaar": "node scripts/klaar.mjs",
     "publiceren": "node scripts/klaar.mjs && PUBLIEK=1 vite build && node scripts/inpakken.mjs",
     "bezoekers": "node scripts/bezoekers.mjs",
-    "kleurplaat": "node scripts/kleurplaat.mjs",
     "spel": "node scripts/spel.mjs"
   },
   "dependencies": {

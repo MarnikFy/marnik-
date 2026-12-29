@@ -51,15 +51,18 @@
           <div class="pp-info" id="kopen">
             <p class="kind">Samen</p>
             <h1>Cadeaupakket <span>het boek en een gevilt eikeltje</span></h1>
-            <p class="hand">Zo klein, maar toch zo groot.</p>
+            <p class="lead-s">Een verhaal om samen te lezen, en een gevilt eikeltje om te bewaren.</p>
             <p class="price">{{prijs_cadeaupakket}}</p>
-            <p class="ship" data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</p>
+            <p class="los">Los kost dit samen {{los_samen}}.</p>
             <button class="btn btn-solid btn-big" type="button" data-add="cadeaupakket">In winkelwagen</button>
-            <p class="when">We versturen je bestelling zo snel mogelijk.</p>
+            <ul class="zeker">
+              <li data-shipping>Verzending binnen Nederland {{verzendkosten}}, gratis vanaf € 25.</li>
+              <li>Gratis inpakken als cadeau, met een kaartje erbij</li>
+              <li>14 dagen bedenktijd</li>
+            </ul>
             <ul class="facts">
               <li>Het boek Eikeltje Siem en het betoverende stofje, gebonden, 91 bladzijden</li>
               <li>Een eikeltje, met de hand gevilt van zachte wol</li>
-              <li>Los kost dit samen {{los_samen}}</li>
             </ul>
           </div>
         </div>
@@ -75,6 +78,8 @@
         </div>
         <button class="verstopt" type="button" data-siem="pakket" aria-label="Eikeltje Siem heeft zich hier verstopt. Gevonden!" hidden><img src="/echt/siem.webp" alt="" width="553" height="560" /></button>
       </section>
+
+      <!--@vragenkort-->
 
       <section class="sec shop" aria-labelledby="bij-kop">
         <div class="wrap">

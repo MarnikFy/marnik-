@@ -80,7 +80,7 @@
       <div class="buybar">
         <a class="bb-link" href="./boek.html">
           <img src="/echt/kaft-klein.webp" alt="" width="44" height="63" />
-          <span class="bb-text"><strong>Het boek</strong><b class="bb-klein">{{prijs_boek}}</b><span>Gebonden, 91 bladzijden</span></span>
+          <span class="bb-text"><strong>Het boek</strong><b class="bb-klein">{{prijs_boek}}</b><span>Over een bang eikeltje dat dapper blijkt</span></span>
         </a>
         <span class="bb-price">{{prijs_boek}}</span>
         <button class="btn btn-solid" type="button" data-add="boek">In winkelwagen</button>
@@ -95,9 +95,9 @@
             <img class="pop" src="/echt/figuur-groen.webp" alt="" loading="lazy" width="529" height="560" />
           </div>
           <div class="copy">
-            <h2 id="boek-kop">Over het boek</h2>
-            <p class="lead">Eikeltje is niet zo dapper; hij is bang om opgegeten te worden. Hij ontmoet Kiki de kraai en Pippa het roodborstje.</p>
-            <p>Samen beleven ze grootse avonturen, en Eikeltje ontdekt dat hij veel dapperder is dan hij altijd dacht.</p>
+            <h2 id="boek-kop">Ken jij ook zo'n Siem?</h2>
+            <p class="lead">Een kind dat eerst even achter je been gaat staan. Dat wel mee wil doen, maar het nog niet zo goed durft.</p>
+            <p>Eikeltje is ook niet zo dapper; hij is bang om opgegeten te worden. Dan ontmoet hij Kiki de kraai en Pippa het roodborstje. Samen beleven ze grootse avonturen, en Eikeltje ontdekt dat hij veel dapperder is dan hij altijd dacht.</p>
             <p class="hand">Zo klein, maar toch zo groot.</p>
             <ul class="facts">
               <li>Voor kinderen van 6 tot 9 jaar</li>
@@ -110,7 +110,18 @@
             </div>
           </div>
         </div>
+        <div class="wrap">
+          <!--@waarom-->
+        </div>
         <button class="verstopt" type="button" data-siem="verhaal" aria-label="Eikeltje Siem heeft zich hier verstopt. Gevonden!" hidden><img src="/echt/siem.webp" alt="" width="553" height="560" /></button>
+      </section>
+
+      <section class="sec shop" id="winkel" aria-labelledby="winkel-kop">
+        <div class="wrap">
+          <h2 id="winkel-kop">Winkel</h2>
+          <p class="note" data-shipping></p>
+          <ul class="products" data-products><!--@kaarten--></ul>
+        </div>
       </section>
 
       <section class="sec sec-helma" id="helma" aria-labelledby="helma-kop">
@@ -131,30 +142,11 @@
         </div>
       </section>
 
-      <section class="sec shop" id="winkel" aria-labelledby="winkel-kop">
+      <section class="sec sec-zoek" id="siem-zoeken" aria-labelledby="zoek-kop">
         <div class="wrap">
-          <h2 id="winkel-kop">Winkel</h2>
-          <p class="note" data-shipping></p>
-          <ul class="products" data-products><!--@kaarten--></ul>
-        </div>
-      </section>
-
-      <section class="sec sec-kind" id="kinderen" aria-labelledby="kind-kop">
-        <div class="wrap">
-          <h2 id="kind-kop">Voor de kinderen</h2>
-          <div class="kind-vak">
-            <div>
-              <h3>Kleur de tekeningen in</h3>
-              <p>Kies een potlood en tik op een vlak. Printen kan ook, leeg of ingekleurd.</p>
-              <div data-kleurplaat></div>
-              <noscript><p>Zonder scripts werkt het inkleuren niet. Je kunt de <a href="/echt/kleur-siem.webp">kleurplaat van Siem</a> wel openen en printen.</p></noscript>
-            </div>
-            <div>
-              <h3>Siem heeft zich verstopt</h3>
-              <p>Eikeltje is bang om opgegeten te worden. Daarom zit hij verstopt, op vijf plekken op deze site. Vind je hem, tik hem dan aan. Heb je ze alle vijf, dan krijg je een extra kleurplaat.</p>
-              <div data-zoek></div>
-            </div>
-          </div>
+          <h2 id="zoek-kop">Siem heeft zich verstopt</h2>
+          <p>Eikeltje is bang om opgegeten te worden. Daarom zit hij verstopt, op vijf plekken op deze site. Zie je hem, tik hem dan aan.</p>
+          <div data-zoek></div>
         </div>
       </section>
 
@@ -193,6 +185,5 @@
     <!--@footer-->
 
     <script type="module" src="./src/main.js"></script>
-    <script type="module" src="./src/kleurplaat.js"></script>
   </body>
 </html>
