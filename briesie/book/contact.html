@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact | Briesie</title>
+    <meta name="description" content="Een vraag over het boek, een cadeau of je bestelling bij Briesie? Mail gerust." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content="Briesie" />
+    <meta property="og:title" content="Contact" />
+    <meta property="og:description" content="Een vraag over het boek, een cadeau of je bestelling bij Briesie? Mail gerust." />
+    <meta name="theme-color" content="#fff1b3" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/site.css" />
+  </head>
+  <body class="page">
+    <a class="skip" href="#main">Naar de inhoud</a>
+
+    <!--@header-->
+
+    <main class="pp info" id="main">
+      <div class="wrap narrow">
+        <a class="back" href="./index.html">Terug naar Briesie</a>
+        <h1>Contact</h1>
+        <p class="lead">Stuur gerust een berichtje. We denken graag met je mee over een cadeau of een bestelling.</p>
+        <p class="big-mail"><a class="mail" href="mailto:{{email}}">{{email}}</a></p>
+        <h2>Onze gegevens</h2>
+        <dl class="specs">
+          <div><dt>Handelsnaam</dt><dd>{{handelsnaam}}</dd></div>
+          <div><dt>Adres</dt><dd>{{adres}}</dd></div>
+          <div><dt>KvK-nummer</dt><dd>{{kvk}}</dd></div>
+          <div><dt>Btw-nummer</dt><dd>{{btw}}</dd></div>
+        </dl>
+        <p class="row"><a class="btn" href="./index.html#vragen">Veelgestelde vragen</a> <a class="btn" href="./verzending.html">Verzending</a> <a class="btn" href="./retour.html">Retour</a></p>
+      </div>
+    </main>
+
+    <!--@footer-->
+    <script type="module" src="./src/site.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+node_modules
+dist*
+shots
+public/echt
+public/poster-*.webp
+public/deel.jpg
+public/icoon-*.png
+briesie-website.zip

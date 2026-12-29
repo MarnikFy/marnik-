@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aankoop herroepen | Briesie</title>
+    <meta name="description" content="Heb je bedenktijd en wil je je bestelling bij Briesie herroepen? Vul hier je gegevens in." />
+    <meta property="og:title" content="Aankoop herroepen bij Briesie" />
+    <meta name="theme-color" content="#fff1b3" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/site.css" />
+  </head>
+  <body class="page">
+    <a class="skip" href="#main">Naar de inhoud</a>
+
+    <!--@header-->
+
+    <main class="pp info" id="main">
+      <div class="wrap narrow">
+        <a class="back" href="./retour.html">Terug naar Herroeping en retour</a>
+        <h1>Aankoop herroepen</h1>
+        <p class="lead">Tot 14 dagen na ontvangst mag je je aankoop herroepen. Een reden geven hoeft niet.</p>
+        <form class="form" id="herroep">
+          <label for="h-naam">Je naam</label>
+          <input id="h-naam" name="naam" autocomplete="name" required maxlength="120" />
+          <label for="h-mail">Je e-mailadres</label>
+          <input id="h-mail" name="mail" type="email" autocomplete="email" required maxlength="160" />
+          <label for="h-nr">Bestelnummer <small>of de datum waarop je bestelde</small></label>
+          <input id="h-nr" name="nummer" required maxlength="60" />
+          <fieldset>
+            <legend>Wat wil je herroepen?</legend>
+            <label class="check"><input type="radio" name="wat" value="alles" checked /> <span>De hele bestelling</span></label>
+            <label class="check"><input type="radio" name="wat" value="deel" /> <span>Een deel ervan</span></label>
+          </fieldset>
+          <div id="h-deel" hidden>
+            <label for="h-welk">Welke artikelen?</label>
+            <textarea id="h-welk" name="welk" rows="3" maxlength="400"></textarea>
+          </div>
+          <button class="btn btn-solid btn-big" type="submit">Herroeping bevestigen</button>
+          <p class="form-note">Je mailprogramma opent met een ingevulde mail. De herroeping is pas gedaan als je die mail verstuurt.</p>
+          <p class="form-done" role="status" id="h-klaar"></p>
+        </form>
+        <p>Opent er geen mailprogramma? Mail dan zelf je naam en bestelnummer naar <a class="mail" href="mailto:{{email}}">{{email}}</a>.</p>
+      </div>
+    </main>
+
+    <!--@footer-->
+    <script type="module" src="./src/herroepen.js"></script>
+  </body>
+</html>
