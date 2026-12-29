@@ -3,6 +3,7 @@
 import './site.js';
 import { images, stories, SHEETS, storyStartSpread, storyOfSpread } from './content.js';
 import { tocItems } from './pages.js';
+import { briesje, waai } from './stofje.js';
 
 const $ = (id) => document.getElementById(id);
 const hero = $('boek');
@@ -26,6 +27,25 @@ for (const id of ['poster']) {
 
 $('keys').innerHTML =
   `<a href="#inhoud">Inhoud</a>` + stories.map((s) => `<a href="#${s.slug}">${s.title}</a>`).join('');
+
+// ---- Een zacht briesje --------------------------------------------------
+// "Het betoverende stofje [...] wat met een zacht briesje een wereld tot leven komt."
+// Veeg over het dichte boek en het stofje waait mee. Wat het raakt, springt op.
+briesje(hero, {
+  mag: () => !still && !document.body.classList.contains('textmode') && (!book || book.state().mode === 'closed'),
+  raak: (x, y) => { const i = book ? book.plushHit(x, y) : -1; if (i >= 0) book.hop(i); },
+});
+// Bij het eerste bezoek waait er één keer een vlaag langs, zodat je ziet dat het kan.
+function vlaag() {
+  const r = hero.getBoundingClientRect(), n = 16;
+  for (let i = 0; i < n; i++) setTimeout(() => {
+    if (scrollY > 80 || book?.state().mode !== 'closed') return;
+    const f = i / (n - 1);
+    waai(r.left + r.width * f, r.top + r.height * (0.62 - Math.sin(f * 3.1) * 0.22), 260, -20, 4);
+    if (i === 3) book.hop(0);
+    if (i === 12) book.hop(1);
+  }, 900 + i * 60);
+}
 
 // ---- Leesmodus ----------------------------------------------------------
 const modeBtn = $('mode');
@@ -283,7 +303,7 @@ async function start() {
     seen = sessionStorage.getItem('briesie-intro') === '1';
     sessionStorage.setItem('briesie-intro', '1');
   } catch {}
-  if (!seen && !still && !zuinig && book.state().mode === 'closed') book.intro();
+  if (!seen && !still && !zuinig && book.state().mode === 'closed') { book.intro(); vlaag(); }
 
   window.__briesie = {
     book,

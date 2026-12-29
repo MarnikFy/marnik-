@@ -1,5 +1,6 @@
 // Wat op elke pagina hetzelfde werkt: de winkelwagen en de verzendregel.
 // De winkelwagen bewaart alleen wat erin zit, in de browser van de bezoeker.
+import './zoek.js';
 import { book, productById, shipping } from './content.js';
 import { euro, esc } from './bouwstenen.js';
 import { canCheckout, checkoutUrl } from './shop.js';
@@ -7,6 +8,10 @@ import { canCheckout, checkoutUrl } from './shop.js';
 const euroKort = (n) => euro(n).replace(',00', '');
 const MAX = 10;
 const KEY = 'briesie-winkelwagen';
+
+const menu = () => document.body.classList.toggle('gescrold', scrollY > 24);
+addEventListener('scroll', menu, { passive: true });
+menu();
 
 document.querySelectorAll('[data-shipping]').forEach((el) => {
   el.textContent = `Verzending binnen Nederland ${euro(shipping.cost)}, gratis vanaf ${euroKort(shipping.freeFrom)}.`;

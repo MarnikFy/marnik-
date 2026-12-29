@@ -88,7 +88,7 @@
 
       <section class="reader" id="lezen" aria-label="De verhalen als gewone tekst"><!--@verhalen--></section>
 
-      <section class="sec sec-book" id="het-boek" aria-labelledby="boek-kop">
+      <section class="sec sec-book heeft-siem" id="het-boek" aria-labelledby="boek-kop">
         <div class="wrap two">
           <div class="pic">
             <img class="frame" src="/echt/kaft.webp" srcset="/echt/kaft-klein.webp 480w, /echt/kaft.webp 1024w" sizes="(min-width: 820px) 400px, 70vw" alt="De kaft van Eikeltje Siem en het betoverende stofje" loading="lazy" width="1024" height="1472" />
@@ -110,6 +110,7 @@
             </div>
           </div>
         </div>
+        <button class="verstopt" type="button" data-siem="verhaal" aria-label="Eikeltje Siem heeft zich hier verstopt. Gevonden!" hidden><img src="/echt/siem.webp" alt="" width="553" height="560" /></button>
       </section>
 
       <section class="sec sec-helma" id="helma" aria-labelledby="helma-kop">
@@ -138,7 +139,26 @@
         </div>
       </section>
 
-      <section class="sec sec-faq" id="vragen" aria-labelledby="vragen-kop">
+      <section class="sec sec-kind" id="kinderen" aria-labelledby="kind-kop">
+        <div class="wrap">
+          <h2 id="kind-kop">Voor de kinderen</h2>
+          <div class="kind-vak">
+            <div>
+              <h3>Kleur de tekeningen in</h3>
+              <p>Kies een potlood en tik op een vlak. Printen kan ook, leeg of ingekleurd.</p>
+              <div data-kleurplaat></div>
+              <noscript><p>Zonder scripts werkt het inkleuren niet. Je kunt de <a href="/echt/kleur-siem.webp">kleurplaat van Siem</a> wel openen en printen.</p></noscript>
+            </div>
+            <div>
+              <h3>Siem heeft zich verstopt</h3>
+              <p>Eikeltje is bang om opgegeten te worden. Daarom zit hij verstopt, op vijf plekken op deze site. Vind je hem, tik hem dan aan. Heb je ze alle vijf, dan krijg je een extra kleurplaat.</p>
+              <div data-zoek></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec-faq heeft-siem" id="vragen" aria-labelledby="vragen-kop">
         <div class="wrap narrow">
           <h2 id="vragen-kop">Veelgestelde vragen</h2>
           <details>
@@ -166,11 +186,13 @@
             <p>Je hebt 14 dagen bedenktijd. Hoe terugsturen werkt, lees je bij <a href="./retour.html">Herroeping en retour</a>.</p>
           </details>
         </div>
+        <button class="verstopt links" type="button" data-siem="vragen" aria-label="Eikeltje Siem heeft zich hier verstopt. Gevonden!" hidden><img src="/echt/siem.webp" alt="" width="553" height="560" /></button>
       </section>
     </main>
 
     <!--@footer-->
 
     <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/kleurplaat.js"></script>
   </body>
 </html>

@@ -106,8 +106,8 @@ details p { padding-bottom: 18px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .foot a { color: #fff; font-weight: 700; text-underline-offset: 4px; display: inline-block; padding: 5px 0; }
 .foot :focus-visible { outline-color: #ffe27a; }
-.foot-siem { position: absolute; right: 3%; bottom: -26px; width: 120px; height: auto; transform: rotate(8deg); }
-@media (max-width: 719px) { .foot-siem { width: 84px; bottom: -18px; } .foot { padding-bottom: 72px; } }
+.foot-figuur { position: absolute; right: 3%; bottom: -34px; width: 120px; height: auto; }
+@media (max-width: 719px) { .foot-figuur { width: 84px; bottom: -24px; } .foot { padding-bottom: 72px; } }
 
 /* Productpagina */
 body.page { background: var(--bg); position: relative; }
@@ -305,3 +305,80 @@ dialog.cart::backdrop { background: rgba(23, 54, 43, 0.45); }
   .cart-body { overflow: visible; }
 }
 .card-link > img { height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ---- Leuk voor kinderen: het stofje, Siem zoeken en kleuren ---- */
+.stofje-laag { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+
+.heeft-siem { position: relative; }
+.verstopt { position: absolute; bottom: 0; right: clamp(16px, 9vw, 150px); width: 92px; height: 66px; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; }
+.verstopt.links { right: auto; left: clamp(16px, 9vw, 150px); }
+.verstopt img { position: absolute; left: 4px; top: 0; width: 84px; height: auto; transform: translateY(70%); transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.verstopt.piep img { transform: translateY(6%); }
+.verstopt.piep:hover img { transform: translateY(-4%); }
+.verstopt.eruit { overflow: visible; z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .verstopt img { transition: none; } }
+
+.melding { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 25; width: max-content; max-width: calc(100vw - 32px); transform: translate(-50%, 20px); opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; background: var(--paper); border: var(--edge); border-radius: 14px; box-shadow: var(--drop); padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font: 600 16px/1.4 var(--sans); }
+.melding.aan { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.melding p { margin: 0; }
+.melding a:not(.btn) { font-weight: 800; padding: 6px 0; }
+
+.sec-kind { background: #cfeaf8; border-top: var(--edge); }
+.sec-kind h2 { color: #0d5a94; }
+.kind-vak { display: grid; gap: 40px clamp(28px, 5vw, 64px); align-items: start; }
+@media (min-width: 900px) { .kind-vak { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); } }
+.kind-vak h3 { font: 900 clamp(22px, 2.6vw, 28px)/1.15 var(--serif); color: var(--ink); margin: 0 0 10px; }
+
+.kp-keuze { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.kp-keuze button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--ink); font: 800 16px/1 var(--sans); cursor: pointer; }
+.kp-keuze button[aria-pressed="true"] { border-bottom-color: var(--accent); }
+.kp-keuze .slot::before { content: ""; display: inline-block; width: 9px; height: 8px; margin-right: 7px; background: var(--ink); border-radius: 2px; box-shadow: inset 0 0 0 9px var(--ink), 0 -4px 0 -2px #cfeaf8, 0 -5px 0 -1px var(--ink); vertical-align: 0; }
+.kp-vel { position: relative; aspect-ratio: 1; background: #fff; border: var(--edge); border-radius: 6px; box-shadow: var(--drop); overflow: hidden; }
+.kp-vel canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }
+.kp-vel canvas:focus-visible { outline-offset: -5px; }
+.kp-wacht { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; max-width: none; }
+/* Kleurpotloden in een doos: het gekozen potlood steekt eruit */
+.kp-potloden { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); margin-top: 14px; }
+.kp-potloden button { position: relative; height: 84px; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; }
+.kp-potloden button::before { content: ""; position: absolute; left: 2px; right: 2px; top: 4px; height: 110px; transform: translateY(20px); transition: transform 0.15s; background: linear-gradient(var(--k) 0 10px, #f3d3a2 10px 24px, var(--k) 24px); clip-path: polygon(50% 0, 100% 24px, 100% 100%, 0 100%, 0 24px); }
+.kp-potloden button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 20px; background: #0d5a94; }
+.kp-potloden button:hover::before { transform: translateY(13px); }
+.kp-potloden button[aria-pressed="true"]::before { transform: none; }
+.kp-potloden .gum::before { background: linear-gradient(#f58fb5 0 26px, #fff 26px 32px, #6b7780 32px); clip-path: inset(4px 0 0 0 round 7px 7px 0 0); }
+.kp-potloden button:focus-visible { outline-offset: -3px; }
+@media (max-width: 560px) { .kp-potloden { grid-template-columns: repeat(7, minmax(0, 1fr)); } .kp-potloden button { height: 66px; } .kp-potloden button::after { height: 12px; } .kp-potloden button::before { left: 9px; right: 9px; transform: translateY(17px); } }
+.kp-knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+@media (max-width: 480px) { .kp-knoppen { gap: 6px; } .kp-knoppen .btn { flex: 1 1 auto; padding: 0 9px; font-size: 14px; } }
+.sec p.kp-tekst { min-height: 1.6em; margin: 10px 0 0; font-size: 16px; }
+
+.sec p.zoek-stand { font-size: 18px; margin: 14px 0 8px; }
+.zoek-lijst { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.zoek-lijst li { display: flex; align-items: center; gap: 12px; min-height: 52px; font: 700 17px/1.3 var(--sans); }
+.zoek-lijst img { width: 44px; height: auto; filter: brightness(0) opacity(0.28); }
+.zoek-lijst .ja img { filter: none; }
+.zoek-lijst b { color: var(--green); }
+.zoek-lijst a { padding: 8px 0; text-underline-offset: 4px; }
+
+.printvel { display: none; }
+@media print {
+  body.printen > *:not(.printvel) { display: none !important; }
+  body.printen { background: #fff; }
+  body.printen .printvel { display: block; width: 100%; max-height: 96vh; object-fit: contain; }
+}
+.kleurpagina { border-top: 0; padding-top: 32px; }
+.kleurpagina h1 { font: 900 clamp(34px, 5vw, 54px)/1.05 var(--serif); letter-spacing: -0.02em; color: #0d5a94; margin: 0 0 14px; }
+.sec h2.klein { font-size: clamp(22px, 2.6vw, 28px); color: var(--ink); margin-bottom: 10px; }
+
+/* Zodra je scrolt krijgt het menu een achtergrond, anders loopt de tekst eronderdoor */
+.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); border-bottom: var(--edge); opacity: 0; transition: opacity 0.15s; }
+body.gescrold .bar::before { opacity: 1; }
+/* Ruimte vrijhouden tot de kleurplaat er staat, zodat de pagina niet verspringt */
+[data-kleurplaat]:empty::before { content: ""; display: block; padding-bottom: calc(100% + 250px); }
+[data-zoek]:empty { min-height: 305px; }
+@media (max-width: 560px) { [data-kleurplaat]:empty::before { padding-bottom: calc(100% + 298px); } }
+@media (max-width: 400px) {
+  .kp-keuze { gap: 0; justify-content: space-between; }
+  .kp-keuze button { padding: 0 6px; font-size: 15px; }
+  .kp-knoppen { gap: 4px; }
+  .kp-knoppen .btn { padding: 0 5px; font-size: 13px; }
+}
